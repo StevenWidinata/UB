@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Toko Usaha Baru · Elektronik, sparepart dan service di Pasar Jatinegara</title>
-<meta name="description" content="Toko Usaha Baru di Pasar Jatinegara, Jakarta, sejak 1970. Kompor gas, kipas angin, blender, mixer dan sparepart. Terima service segala peralatan elektronik. Buka 09.00–17.00.">
+<meta name="description" content="Toko Usaha Baru di Pasar Jatinegara, Jakarta, sejak 1970. Kompor gas, kipas angin, blender, mixer dan sparepart. Terima service segala peralatan elektronik. Buka Senin–Sabtu 09.00–17.00.">
 <meta name="theme-color" content="#1f4a38">
 <meta property="og:title" content="Toko Usaha Baru, Pasar Jatinegara">
 <meta property="og:description" content="Elektronik, sparepart dan service sejak 1970. Jl. Gapura Pasar No. 8, Jatinegara, Jakarta.">
@@ -19,6 +19,7 @@
   "@context": "https://schema.org",
   "@type": "ElectronicsStore",
   "name": "Toko Usaha Baru",
+  "alternateName": "UB Elektronik",
   "foundingDate": "1970",
   "telephone": "+628159908547",
   "address": {
@@ -28,6 +29,13 @@
     "postalCode": "13310",
     "addressCountry": "ID"
   },
+  "openingHoursSpecification": [{
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+    "opens": "09:00",
+    "closes": "17:00"
+  }],
+  "hasMap": "https://www.google.com/maps/search/?api=1&query=Usaha%20Baru%20UB%20Elektronik%20Pasar%20Jatinegara%20Jakarta",
   "brand": ["Philips","Cosmos","Miyako","Maspion","Getra","Victon","Emstar","Zeppelin","Hock"]
 }
 </script>
@@ -174,6 +182,11 @@ section[id] { scroll-margin-top: 80px; }
 .facts div:first-child { border-left: 0; padding-left: 0; }
 .facts dt { font-size: 14px; color: var(--ink-3); }
 .facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
+.status { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--ink-3); }
+.status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #a3aca7; flex: none; }
+.status[data-open="true"] { color: #2d6a4c; }
+.status[data-open="true"]::before { background: #2f8a5c; }
+.status[hidden] { display: none; }
 .facts a { text-decoration: none; }
 .facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
@@ -458,7 +471,7 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
 
       <dl class="facts">
         <div><dt>Alamat</dt><dd>Jl. Gapura Pasar No. 8, Pasar Jatinegara</dd></div>
-        <div><dt>Jam buka</dt><dd>09.00–17.00 WIB</dd></div>
+        <div><dt>Jam buka</dt><dd>Senin–Sabtu, 09.00–17.00 WIB<span class="status" data-status hidden></span></dd></div>
         <div><dt>WhatsApp</dt><dd><a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></dd></div>
       </dl>
     </div>
@@ -580,16 +593,17 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
           <h2 id="lokasi-judul" class="h2">Datang ke toko</h2>
           <dl>
             <div><dt>Alamat</dt><dd>Jl. Gapura Pasar No. 8<br>Pasar Jatinegara, Jakarta 13310</dd></div>
-            <div><dt>Jam buka</dt><dd>09.00–17.00 WIB</dd></div>
+            <div><dt>Di Google Maps</dt><dd>Usaha Baru (UB Elektronik)</dd></div>
+            <div><dt>Jam buka</dt><dd>Senin–Sabtu, 09.00–17.00 WIB<br>Minggu tutup<span class="status" data-status hidden></span></dd></div>
             <div><dt>WhatsApp</dt><dd><a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></dd></div>
           </dl>
           <div class="btns">
-            <a class="btn btn-board" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Gapura%20Pasar%20No.%208%2C%20Pasar%20Jatinegara%2C%20Jakarta%2013310" target="_blank" rel="noopener">Buka di Google Maps</a>
+            <a class="btn btn-board" href="https://www.google.com/maps/search/?api=1&amp;query=Usaha%20Baru%20UB%20Elektronik%20Pasar%20Jatinegara%20Jakarta" target="_blank" rel="noopener">Buka di Google Maps</a>
           </div>
         </div>
         <div class="map">
           <iframe title="Peta lokasi Toko Usaha Baru di Pasar Jatinegara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-            src="https://maps.google.com/maps?q=Jl.%20Gapura%20Pasar%20No.%208%2C%20Pasar%20Jatinegara%2C%20Jakarta%2013310&amp;z=17&amp;output=embed"></iframe>
+            src="https://maps.google.com/maps?q=Usaha%20Baru%20UB%20Elektronik%20Pasar%20Jatinegara%20Jakarta&amp;z=17&amp;output=embed"></iframe>
         </div>
       </div>
     </div>
@@ -598,8 +612,8 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
 
 <footer class="foot">
   <div class="wrap">
-    <div><strong translate="no">Usaha Baru</strong>Elektronik, sparepart dan service sejak 1970</div>
-    <div>Jl. Gapura Pasar No. 8, Pasar Jatinegara, Jakarta 13310<br>Buka 09.00–17.00 WIB</div>
+    <div><strong translate="no">Usaha Baru</strong>UB Elektronik. Elektronik, sparepart dan service sejak 1970</div>
+    <div>Jl. Gapura Pasar No. 8, Pasar Jatinegara, Jakarta 13310<br>Senin–Sabtu 09.00–17.00 WIB, Minggu tutup</div>
     <div>WhatsApp <a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></div>
   </div>
 </footer>
@@ -721,6 +735,21 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
     render();
   });
   document.getElementById("ke-service").addEventListener("click", () => { setKeperluan("Service"); render(); });
+
+  // Open / closed status in Jakarta time (Mon–Sat 09.00–17.00)
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
+    timeZone: "Asia/Jakarta", weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23"
+  }).formatToParts(new Date()).map(p => [p.type, p.value]));
+  const day = parts.weekday, min = Number(parts.hour) * 60 + Number(parts.minute);
+  const buka = day !== "Sun" && min >= 540 && min < 1020;
+  let teks;
+  if (buka) teks = "Sedang buka, tutup pukul 17.00";
+  else if (day !== "Sun" && min < 540) teks = "Sedang tutup, buka hari ini pukul 09.00";
+  else if (day === "Sat" || day === "Sun") teks = "Sedang tutup, buka lagi Senin pukul 09.00";
+  else teks = "Sedang tutup, buka besok pukul 09.00";
+  document.querySelectorAll("[data-status]").forEach(el => {
+    el.textContent = teks; el.dataset.open = String(buka); el.hidden = false;
+  });
 
   // Plain WA links get a short greeting
   document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink("Halo Toko Usaha Baru, "); });
