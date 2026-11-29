@@ -1,0 +1,730 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toko Usaha Baru · Elektronik, sparepart dan service di Pasar Jatinegara</title>
+<meta name="description" content="Toko Usaha Baru di Pasar Jatinegara, Jakarta, sejak 1970. Kompor gas, kipas angin, blender, mixer dan sparepart. Terima service segala peralatan elektronik. Buka 09.00–17.00.">
+<meta name="theme-color" content="#1f4a38">
+<meta property="og:title" content="Toko Usaha Baru, Pasar Jatinegara">
+<meta property="og:description" content="Elektronik, sparepart dan service sejak 1970. Jl. Gapura Pasar No. 8, Jatinegara, Jakarta.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="id_ID">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f4a38'/%3E%3Cpath d='M9 8v10a7 7 0 0 0 14 0V8' fill='none' stroke='%23f2c230' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&display=swap">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ElectronicsStore",
+  "name": "Toko Usaha Baru",
+  "foundingDate": "1970",
+  "telephone": "+628159908547",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Jl. Gapura Pasar No. 8, Pasar Jatinegara",
+    "addressLocality": "Jakarta",
+    "postalCode": "13310",
+    "addressCountry": "ID"
+  },
+  "brand": ["Philips","Cosmos","Miyako","Maspion","Getra","Victon","Emstar","Zeppelin","Hock"]
+}
+</script>
+<style>
+html, body { background: #eceee9; }
+
+:root {
+  --paper: #eceee9;
+  --surface: #f8f9f6;
+  --ink: #18211d;
+  --ink-2: #47524c;
+  --ink-3: #66716b;
+  --line: rgba(24, 33, 29, .11);
+  --board: #1f4a38;
+  --board-deep: #183b2d;
+  --paint: #f2c230;
+  --paint-press: #e2b21f;
+  --chalk: #ece6d2;
+  --card: #cfa878;
+  --card-edge: #b98f5e;
+  --marker: #2a2118;
+  --wood: #8a6440;
+  --wood-edge: #6a4b2f;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  margin: 0;
+  font-family: var(--sans);
+  font-optical-sizing: auto;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(31, 74, 56, .15);
+  touch-action: manipulation;
+}
+img, svg, iframe { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 { margin: 0; text-wrap: balance; }
+p { margin: 0; text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--paint); outline-offset: 3px; border-radius: 4px; }
+section[id] { scroll-margin-top: 80px; }
+
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
+.skip {
+  position: absolute; left: 16px; top: -48px; z-index: 50;
+  background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 8px;
+  text-decoration: none; transition: top .2s var(--ease);
+}
+.skip:focus { top: 12px; }
+
+/* Header */
+.top {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(236, 238, 233, .92);
+  backdrop-filter: saturate(1.2) blur(8px);
+  border-bottom: 1px solid var(--line);
+}
+.top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
+.brand {
+  display: flex; align-items: center; gap: 10px;
+  text-decoration: none; font-weight: 700; font-size: 19px;
+  font-variation-settings: "wdth" 80; letter-spacing: .005em;
+}
+.brand svg { width: 28px; height: 28px; flex: none; }
+.nav { display: flex; gap: 4px; margin-left: auto; }
+.nav a {
+  text-decoration: none; color: var(--ink-2); font-size: 15px;
+  padding: 8px 12px; border-radius: 8px;
+  transition: color .15s var(--ease), background-color .15s var(--ease);
+}
+.nav a:hover { color: var(--ink); background: rgba(24, 33, 29, .06); }
+
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; padding: 0 20px; border-radius: 10px;
+  font: inherit; font-size: 16px; font-weight: 600; text-decoration: none;
+  border: 1px solid transparent; cursor: pointer;
+  transition: background-color .15s var(--ease), color .15s var(--ease), border-color .15s var(--ease), transform .1s var(--ease);
+}
+.btn:active { transform: scale(.98); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn-paint { background: var(--paint); color: var(--board-deep); }
+.btn-paint:hover { background: var(--paint-press); }
+.btn-board { background: var(--board); color: #fff; }
+.btn-board:hover { background: var(--board-deep); }
+.btn-line { border-color: rgba(236, 230, 210, .45); color: var(--chalk); }
+.btn-line:hover { border-color: var(--chalk); background: rgba(236, 230, 210, .08); }
+.btn-ghost { border-color: var(--line); color: var(--ink); background: var(--surface); }
+.btn-ghost:hover { border-color: rgba(24, 33, 29, .3); }
+.top .btn { min-height: 40px; padding: 0 16px; font-size: 15px; }
+
+/* Hero: the signboard */
+.hero { padding: 32px 0 24px; }
+.board {
+  position: relative;
+  background: var(--board);
+  color: var(--chalk);
+  border-radius: 12px;
+  padding: 56px 64px 52px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 32px;
+  align-items: center;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 48px -32px rgba(24, 33, 29, .55);
+}
+.bolt {
+  position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: #2c5c48; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.bolt::after { content: ""; position: absolute; left: 2px; right: 2px; top: 5px; height: 2px; background: rgba(0, 0, 0, .3); transform: rotate(35deg); }
+.bolt.tl { top: 16px; left: 16px; } .bolt.tr { top: 16px; right: 16px; }
+.bolt.bl { bottom: 16px; left: 16px; } .bolt.br { bottom: 16px; right: 16px; }
+
+.sign-sub { display: block; font-size: 20px; line-height: 1.3; font-weight: 500; color: var(--chalk); }
+.sign-name {
+  display: block;
+  font-size: clamp(64px, 10.5vw, 156px);
+  line-height: .86;
+  font-weight: 800;
+  font-variation-settings: "wdth" 75;
+  letter-spacing: -.01em;
+  color: var(--paint);
+  margin-top: 4px;
+}
+.sign-line {
+  margin-top: 24px; max-width: 34ch;
+  font-size: 20px; line-height: 1.45; color: var(--chalk);
+}
+.sign-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.sign-art { color: var(--chalk); justify-self: end; width: 100%; max-width: 420px; }
+.sign-art svg { width: 100%; height: auto; }
+
+.facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 24px 0 0; padding: 0;
+}
+.facts div { padding: 4px 24px; border-left: 1px solid var(--line); }
+.facts div:first-child { border-left: 0; padding-left: 0; }
+.facts dt { font-size: 14px; color: var(--ink-3); }
+.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
+.facts a { text-decoration: none; }
+.facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Sections */
+.sec { padding: 96px 0 0; }
+.sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 40px; }
+.h2, .sec-head h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; font-weight: 600; font-variation-settings: "wdth" 85; letter-spacing: -.01em; }
+.sec-head p { color: var(--ink-2); max-width: 46ch; }
+
+/* Shelf */
+.shelf { position: relative; padding: 0 8px; }
+.shelf-row {
+  display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px; align-items: end; padding: 0 16px;
+}
+.plank {
+  height: 20px; border-radius: 3px;
+  background: var(--wood);
+  box-shadow: inset 0 -6px 0 var(--wood-edge), 0 16px 24px -16px rgba(24, 33, 29, .5);
+}
+.box {
+  appearance: none; border: 0; padding: 0; margin: 0; font: inherit; color: var(--marker);
+  cursor: pointer; background: none; text-align: center;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  transition: transform .35s var(--ease);
+}
+.box-face {
+  position: relative; display: block;
+  background: var(--card);
+  border-radius: 3px 3px 0 0;
+  box-shadow: inset 0 -3px 0 var(--card-edge), inset -6px 0 0 rgba(0, 0, 0, .05);
+  padding: 32px 12px 16px;
+  transition: background-color .2s var(--ease);
+}
+.box-face::before {
+  content: ""; position: absolute; left: 50%; top: 0; width: 28%; height: 100%;
+  transform: translateX(-50%);
+  background: rgba(238, 226, 200, .38);
+  border-inline: 1px solid rgba(255, 255, 255, .18);
+}
+.box svg { position: relative; width: 64%; max-width: 96px; height: auto; margin: 0 auto; }
+.box-label {
+  position: relative; display: block; margin-top: 12px;
+  font-size: 18px; font-weight: 700; font-variation-settings: "wdth" 80; line-height: 1.1;
+}
+.box[data-h="tall"] .box-face { padding-top: 56px; }
+.box[data-h="mid"] .box-face { padding-top: 40px; }
+.box:hover .box-face { background: #d6b083; }
+.box[aria-pressed="true"] { transform: translateY(-12px); }
+.box[aria-pressed="true"] .box-face { background: #dab587; box-shadow: inset 0 -3px 0 var(--card-edge), 0 18px 24px -18px rgba(24, 33, 29, .6); }
+.box-tag {
+  position: absolute; top: 10px; right: 10px;
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--board); opacity: 0; transition: opacity .2s var(--ease);
+}
+.box[aria-pressed="true"] .box-tag { opacity: 1; }
+
+.pick {
+  margin-top: 32px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px 28px;
+}
+.pick h3 { font-size: 24px; font-weight: 600; line-height: 1.2; }
+.pick p { color: var(--ink-2); margin-top: 4px; }
+.pick-actions { display: flex; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+.brands { margin-top: 64px; display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 32px; border-top: 1px solid var(--line); padding-top: 28px; }
+.brands h3 { font-size: 18px; font-weight: 600; }
+.brands p.note { color: var(--ink-3); font-size: 15px; margin-top: 4px; }
+.brand-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
+.brand-list li { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; font-variation-settings: "wdth" 80; color: var(--ink); line-height: 1.3; }
+
+/* Service */
+.service {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px;
+  border-top: 1px solid var(--line); padding-top: 48px;
+}
+.service h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; font-weight: 600; font-variation-settings: "wdth" 85; letter-spacing: -.01em; }
+.service-body .lead { margin-top: 20px; }
+.service-body p { color: var(--ink-2); max-width: 48ch; }
+.service-body p + p { margin-top: 16px; }
+.service-body .btn { margin-top: 28px; }
+.service-list { list-style: none; margin: 0; align-self: center; padding: 0; border-top: 1px solid var(--line); }
+.service-list li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+.service-list svg { width: 20px; height: 20px; color: var(--ink-3); flex: none; }
+
+/* Order note (signature) */
+.order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: start; }
+.form { display: grid; gap: 20px; }
+.field label, .field legend { display: block; font-size: 15px; font-weight: 600; margin-bottom: 8px; padding: 0; }
+.field .hint { font-weight: 400; color: var(--ink-3); }
+fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; }
+.seg label { margin: 0; font-weight: 500; }
+.seg input { position: absolute; opacity: 0; pointer-events: none; }
+.seg span {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); cursor: pointer;
+  transition: background-color .15s var(--ease), border-color .15s var(--ease), color .15s var(--ease);
+}
+.seg span:hover { border-color: rgba(24, 33, 29, .3); }
+.seg input:checked + span { background: var(--board); border-color: var(--board); color: #fff; }
+.seg input:focus-visible + span { outline: 3px solid var(--paint); outline-offset: 2px; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+input[type="text"], select, textarea {
+  width: 100%; font: inherit; font-size: 16px; color: var(--ink);
+  background: var(--surface); border: 1px solid rgba(24, 33, 29, .18); border-radius: 10px;
+  padding: 10px 12px; min-height: 44px;
+  transition: border-color .15s var(--ease);
+}
+select {
+  appearance: none; padding-right: 36px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='none' stroke='%2347524c' stroke-width='1.5'%3E%3Cpath d='M4 6l4 4 4-4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 12px center;
+}
+textarea { min-height: 112px; resize: vertical; line-height: 1.5; }
+input[type="text"]:hover, select:hover, textarea:hover { border-color: rgba(24, 33, 29, .32); }
+input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid var(--paint); outline-offset: 1px; border-color: var(--board); }
+
+.nota {
+  position: sticky; top: 88px;
+  background-color: #fbfaf5;
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, rgba(53, 92, 160, .16) 31px 32px);
+  background-position: 0 72px;
+  border-radius: 4px;
+  padding: 24px 28px 28px;
+  box-shadow: 0 1px 2px rgba(24, 33, 29, .08), 0 20px 36px -24px rgba(24, 33, 29, .4);
+  transform: rotate(-.6deg);
+}
+.nota::before {
+  content: ""; position: absolute; left: 0; right: 0; top: -6px; height: 12px;
+  background: radial-gradient(circle at 6px 0, transparent 5px, #fbfaf5 5.5px) 0 0 / 12px 12px repeat-x;
+}
+.nota-head { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid var(--marker); padding-bottom: 8px; margin-bottom: 8px; }
+.nota-head strong { font-size: 22px; font-weight: 700; font-variation-settings: "wdth" 80; }
+.nota-head span { font-size: 14px; color: var(--ink-3); }
+.nota-lines { margin: 0; }
+.nota-lines div { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 8px; min-height: 32px; align-items: end; padding-bottom: 4px; }
+.nota-lines dt { font-size: 14px; color: var(--ink-3); }
+.nota-lines dd { margin: 0; font-size: 17px; font-weight: 500; color: #1d3561; overflow-wrap: anywhere; }
+.nota-lines dd.empty { color: rgba(29, 53, 97, .35); font-weight: 400; }
+.nota .btn { width: 100%; margin-top: 24px; }
+.nota-foot { margin-top: 12px; font-size: 14px; color: var(--ink-3); text-align: center; }
+
+/* Location */
+.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 48px; align-items: stretch; }
+.visit dl { margin: 32px 0 0; display: grid; gap: 20px; }
+.visit dt { font-size: 14px; color: var(--ink-3); }
+.visit dd { margin: 2px 0 0; font-size: 19px; font-weight: 500; }
+.visit dd a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.visit .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.map { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); min-height: 380px; background: #dfe3dc; }
+.map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; }
+
+.foot { margin-top: 96px; background: var(--board); color: var(--chalk); padding: 40px 0; }
+.foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 15px; }
+.foot strong { color: var(--paint); font-weight: 700; font-variation-settings: "wdth" 80; font-size: 20px; display: block; }
+.foot a { color: var(--chalk); }
+
+/* Load entrance: the board only */
+@media (prefers-reduced-motion: no-preference) {
+  .board > * { animation: rise .7s var(--ease) both; }
+  .board > .sign-art { animation-delay: .12s; }
+  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+}
+@media (prefers-reduced-motion: reduce) {
+  .box, .btn, .box-face { transition: none; }
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .board { grid-template-columns: 1fr; padding: 44px 36px 40px; }
+  .sign-art { justify-self: start; max-width: 320px; order: -1; }
+  .order, .visit, .service { grid-template-columns: 1fr; }
+  .nota { position: static; transform: none; }
+  .brands { grid-template-columns: 1fr; gap: 16px; }
+}
+@media (max-width: 720px) {
+  body { font-size: 16px; }
+  .wrap { width: min(1200px, 100% - 32px); }
+  .nav { display: none; }
+  .top .btn { margin-left: auto; }
+  .hero { padding-top: 16px; }
+  .board { padding: 36px 24px 32px; }
+  .sign-art { display: none; }
+  .sign-sub, .sign-line { font-size: 18px; }
+  .sign-actions .btn { flex: 1 1 100%; }
+  .facts { grid-template-columns: 1fr; gap: 12px; }
+  .facts div { border-left: 0; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+  .sec { padding-top: 72px; }
+  .sec-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
+  .shelf { margin-inline: -16px; padding: 0; }
+  .shelf-row {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 42%;
+    overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 24px 0; gap: 12px;
+    overscroll-behavior-x: contain; scrollbar-width: none;
+  }
+  .shelf-row::-webkit-scrollbar { display: none; }
+  .box { scroll-snap-align: start; }
+  .plank { margin-inline: 0; border-radius: 0; }
+  .pick { grid-template-columns: 1fr; padding: 20px; }
+  .pick-actions { justify-content: flex-start; }
+  .pick-actions .btn { flex: 1 1 100%; }
+  .row2 { grid-template-columns: 1fr; }
+  .nota { padding: 20px; }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Langsung ke isi</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#" aria-label="Toko Usaha Baru, ke atas">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1f4a38"/><path d="M9 8v10a7 7 0 0 0 14 0V8" fill="none" stroke="#f2c230" stroke-width="4"/></svg>
+      <span translate="no">Usaha Baru</span>
+    </a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="#produk">Produk</a>
+      <a href="#service">Service</a>
+      <a href="#pesan">Pesan</a>
+      <a href="#lokasi">Lokasi</a>
+    </nav>
+    <a class="btn btn-board js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>
+      Chat WhatsApp
+    </a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero" aria-labelledby="judul">
+    <div class="wrap">
+      <div class="board">
+        <span class="bolt tl" aria-hidden="true"></span><span class="bolt tr" aria-hidden="true"></span>
+        <span class="bolt bl" aria-hidden="true"></span><span class="bolt br" aria-hidden="true"></span>
+        <div>
+          <h1 id="judul">
+            <span class="sign-sub">Toko elektronik di Pasar Jatinegara sejak 1970</span>
+            <span class="sign-name" translate="no">Usaha Baru</span>
+          </h1>
+          <p class="sign-line">Kompor gas, kipas angin, blender, mixer dan sparepart. Barang elektronik yang rusak juga bisa diservice di sini.</p>
+          <div class="sign-actions">
+            <a class="btn btn-paint js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>
+              Chat WhatsApp
+            </a>
+            <a class="btn btn-line" href="#lokasi">Lihat lokasi toko</a>
+          </div>
+        </div>
+        <div class="sign-art" aria-hidden="true">
+          <!-- Painted line art: a stand fan beside a two-burner gas stove -->
+          <svg viewBox="0 0 420 340" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <g>
+              <circle cx="120" cy="104" r="80"/>
+              <circle cx="120" cy="104" r="64" stroke-width="1.6" opacity=".55"/>
+              <path d="M120 24v160M40 104h160M63.4 47.4l113.2 113.2M176.6 47.4L63.4 160.6" stroke-width="1.4" opacity=".35"/>
+              <path d="M120 104c-6-30 4-52 26-58 14 18 4 46-26 58Z" fill="currentColor" fill-opacity=".14"/>
+              <path d="M120 104c28-10 52-2 58 20-16 14-44 8-58-20Z" fill="currentColor" fill-opacity=".14"/>
+              <path d="M120 104c20 22 18 48-2 60-20-8-22-38 2-60Z" fill="currentColor" fill-opacity=".14"/>
+              <path d="M120 104c-26 10-50 2-56-20 16-14 44-8 56 20Z" fill="currentColor" fill-opacity=".14"/>
+              <circle cx="120" cy="104" r="12" fill="#1f4a38"/>
+              <path d="M110 184h20v20h-20z"/>
+              <path d="M120 204v100"/>
+              <path d="M84 316c0-8 16-12 36-12s36 4 36 12"/>
+              <path d="M80 318h80"/>
+            </g>
+            <g>
+              <rect x="212" y="240" width="196" height="64" rx="8"/>
+              <path d="M212 260h196" stroke-width="1.6" opacity=".55"/>
+              <circle cx="262" cy="282" r="9"/><path d="M262 276v6"/>
+              <circle cx="358" cy="282" r="9"/><path d="M358 276v6"/>
+              <ellipse cx="262" cy="228" rx="38" ry="9"/>
+              <ellipse cx="358" cy="228" rx="38" ry="9"/>
+              <ellipse cx="262" cy="226" rx="14" ry="3.5" stroke-width="2"/>
+              <ellipse cx="358" cy="226" rx="14" ry="3.5" stroke-width="2"/>
+              <path d="M224 228l-6 12M300 228l6 12M320 228l-6 12M396 228l6 12" stroke-width="2"/>
+              <path d="M222 304v10M398 304v10"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <dl class="facts">
+        <div><dt>Alamat</dt><dd>Jl. Gapura Pasar No. 8, Pasar Jatinegara</dd></div>
+        <div><dt>Jam buka</dt><dd>09.00–17.00 WIB</dd></div>
+        <div><dt>WhatsApp</dt><dd><a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="sec" id="produk" aria-labelledby="produk-judul">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="produk-judul">Barang di rak kami</h2>
+        <p>Pilih kardusnya untuk tanya stok dan harga terbaru. Stok di toko pasar cepat berganti, jadi harga paling tepat kami jawab langsung lewat WhatsApp.</p>
+      </div>
+
+      <div class="shelf">
+        <div class="shelf-row" id="rak" role="group" aria-label="Kategori barang"></div>
+        <div class="plank" aria-hidden="true"></div>
+      </div>
+
+      <div class="pick" id="pilihan" aria-live="polite">
+        <div>
+          <h3 id="pilihan-judul">Kipas angin</h3>
+          <p id="pilihan-teks">Tanyakan model yang ada, stok dan harga terbaru.</p>
+        </div>
+        <div class="pick-actions">
+          <a class="btn btn-board" id="pilihan-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">Tanya stok kipas angin</a>
+          <a class="btn btn-ghost" id="pilihan-nota" href="#pesan">Isi nota pesanan</a>
+        </div>
+      </div>
+
+      <div class="brands">
+        <div>
+          <h3>Merek yang kami jual</h3>
+          <p class="note">Ketersediaan tiap merek bisa ditanyakan lewat WhatsApp</p>
+        </div>
+        <ul class="brand-list" translate="no">
+          <li>Philips</li><li>Cosmos</li><li>Miyako</li><li>Maspion</li><li>Getra</li><li>Victon</li><li>Emstar</li><li>Zeppelin</li><li>Hock</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="service" aria-labelledby="service-judul">
+    <div class="wrap">
+      <div class="service">
+        <div class="service-body">
+          <h2 id="service-judul" class="h2">Terima service segala peralatan elektronik</h2>
+          <p class="lead">Kipas yang tidak berputar, kompor yang apinya kecil, blender atau mixer yang mati. Bawa langsung ke toko, atau tanya dulu lewat WhatsApp dengan foto barang dan keluhannya.</p>
+          <a class="btn btn-board" href="#pesan" id="ke-service">Tulis keluhan barang</a>
+        </div>
+        <ul class="service-list" aria-label="Contoh barang yang bisa diservice">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>Kompor gas</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>Kipas angin</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>Blender dan mixer</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>Peralatan elektronik lainnya</li>
+          </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pesan" aria-labelledby="pesan-judul">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pesan-judul">Nota pesanan</h2>
+        <p>Isi sebentar, notanya jadi pesan WhatsApp yang siap dikirim ke toko. Tidak ada data yang disimpan di website ini.</p>
+      </div>
+
+      <div class="order">
+        <form class="form" id="form" autocomplete="on" novalidate>
+          <fieldset class="field">
+            <legend>Keperluan</legend>
+            <div class="seg">
+              <label><input type="radio" name="keperluan" value="Beli barang" checked><span>Beli barang</span></label>
+              <label><input type="radio" name="keperluan" value="Cari sparepart"><span>Cari sparepart</span></label>
+              <label><input type="radio" name="keperluan" value="Service"><span>Service</span></label>
+            </div>
+          </fieldset>
+          <div class="row2">
+            <div class="field">
+              <label for="barang">Barang</label>
+              <select id="barang" name="barang"></select>
+            </div>
+            <div class="field">
+              <label for="merek">Merek</label>
+              <select id="merek" name="merek"></select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="detail">Detail <span class="hint">(boleh dikosongkan)</span></label>
+            <textarea id="detail" name="detail" autocomplete="off" maxlength="500" placeholder="Contoh: kipas berdiri, baling-baling tidak mau berputar…"></textarea>
+          </div>
+          <div class="field">
+            <label for="nama">Nama <span class="hint">(boleh dikosongkan)</span></label>
+            <input type="text" id="nama" name="nama" autocomplete="name" maxlength="60" placeholder="Contoh: Bu Sari…">
+          </div>
+        </form>
+
+        <aside class="nota" aria-labelledby="nota-judul">
+          <div class="nota-head"><strong id="nota-judul">Nota</strong><span>untuk Toko Usaha Baru</span></div>
+          <dl class="nota-lines" id="nota-isi">
+            <div><dt>Keperluan</dt><dd id="n-keperluan"></dd></div>
+            <div><dt>Barang</dt><dd id="n-barang"></dd></div>
+            <div><dt>Merek</dt><dd id="n-merek"></dd></div>
+            <div><dt>Detail</dt><dd id="n-detail"></dd></div>
+            <div><dt>Nama</dt><dd id="n-nama"></dd></div>
+          </dl>
+          <a class="btn btn-board" id="kirim" href="https://wa.me/628159908547" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>
+            Kirim lewat WhatsApp
+          </a>
+          <p class="nota-foot">Ke 0815-9908-547</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="lokasi" aria-labelledby="lokasi-judul">
+    <div class="wrap">
+      <div class="visit">
+        <div>
+          <h2 id="lokasi-judul" class="h2">Datang ke toko</h2>
+          <dl>
+            <div><dt>Alamat</dt><dd>Jl. Gapura Pasar No. 8<br>Pasar Jatinegara, Jakarta 13310</dd></div>
+            <div><dt>Jam buka</dt><dd>09.00–17.00 WIB</dd></div>
+            <div><dt>WhatsApp</dt><dd><a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></dd></div>
+          </dl>
+          <div class="btns">
+            <a class="btn btn-board" href="https://www.google.com/maps/search/?api=1&amp;query=Jl.%20Gapura%20Pasar%20No.%208%2C%20Pasar%20Jatinegara%2C%20Jakarta%2013310" target="_blank" rel="noopener">Buka di Google Maps</a>
+          </div>
+        </div>
+        <div class="map">
+          <iframe title="Peta lokasi Toko Usaha Baru di Pasar Jatinegara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+            src="https://maps.google.com/maps?q=Jl.%20Gapura%20Pasar%20No.%208%2C%20Pasar%20Jatinegara%2C%20Jakarta%2013310&amp;z=17&amp;output=embed"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><strong translate="no">Usaha Baru</strong>Elektronik, sparepart dan service sejak 1970</div>
+    <div>Jl. Gapura Pasar No. 8, Pasar Jatinegara, Jakarta 13310<br>Buka 09.00–17.00 WIB</div>
+    <div>WhatsApp <a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></div>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const WA = "628159908547";
+  const waLink = (text) => `https://wa.me/${WA}?text=${encodeURIComponent(text)}`;
+
+  // Line drawings on the cardboard boxes, one per category
+  const ICON = {
+    kompor: '<rect x="6" y="34" width="52" height="16" rx="3"/><ellipse cx="20" cy="28" rx="10" ry="3"/><ellipse cx="44" cy="28" rx="10" ry="3"/><path d="M11 28l-2 6M29 28l2 6M35 28l-2 6M53 28l2 6"/><circle cx="20" cy="42" r="3"/><circle cx="44" cy="42" r="3"/>',
+    kipas: '<circle cx="32" cy="22" r="16"/><circle cx="32" cy="22" r="3"/><path d="M32 19c-2-6 1-10 5-11 2 4 0 8-5 11ZM35 23c6-1 9 1 10 5-4 2-8 0-10-5ZM30 25c0 6-3 9-7 9-1-4 2-8 7-9ZM29 21c-6 0-9-3-9-7 4-1 8 2 9 7Z"/><path d="M32 38v16M22 58c0-2 4-3 10-3s10 1 10 3z"/>',
+    blender: '<path d="M21 12h22l-4 26H25z"/><path d="M20 8h24v4H20z"/><path d="M27 20h10M28 27h8"/><path d="M22 38h20l3 16H19z"/><circle cx="32" cy="46" r="2.5"/>',
+    mixer: '<path d="M10 26c0-6 4-9 10-9h26c6 0 9 3 9 8v2c0 5-3 7-8 7H18c-5 0-8-3-8-8Z"/><path d="M20 17c2-6 7-9 14-9s11 3 13 9"/><path d="M26 34v14M38 34v14"/><path d="M26 48c-4 0-6 3-4 7 1 2 3 2 4 0M26 48c4 0 6 3 4 7-1 2-3 2-4 0M38 48c-4 0-6 3-4 7 1 2 3 2 4 0M38 48c4 0 6 3 4 7-1 2-3 2-4 0"/>',
+    sparepart: '<circle cx="26" cy="30" r="7"/><path d="M26 15v5M26 40v5M11 30h5M36 30h5M15.4 19.4l3.5 3.5M33.1 37.1l3.5 3.5M15.4 40.6l3.5-3.5M33.1 22.9l3.5-3.5"/><path d="M42 44l10 10M46 40l-6 6 4 4 6-6"/><path d="M44 12h10v8a5 5 0 0 1-10 0z"/><path d="M47 8v4M51 8v4M49 25v6"/>'
+  };
+
+  const KATEGORI = [
+    { id: "kompor", nama: "Kompor gas", h: "low" },
+    { id: "kipas", nama: "Kipas angin", h: "tall" },
+    { id: "blender", nama: "Blender", h: "mid" },
+    { id: "mixer", nama: "Mixer", h: "low" },
+    { id: "sparepart", nama: "Sparepart", h: "mid" }
+  ];
+  const MEREK = ["Philips", "Cosmos", "Miyako", "Maspion", "Getra", "Victon", "Emstar", "Zeppelin", "Hock"];
+
+  // Shelf
+  const rak = document.getElementById("rak");
+  rak.innerHTML = KATEGORI.map(k => `
+    <button type="button" class="box" data-id="${k.id}" data-h="${k.h}" aria-pressed="false">
+      <span class="box-face">
+        <span class="box-tag" aria-hidden="true"></span>
+        <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICON[k.id]}</svg>
+        <span class="box-label">${k.nama}</span>
+      </span>
+    </button>`).join("");
+
+  const pJudul = document.getElementById("pilihan-judul");
+  const pTeks = document.getElementById("pilihan-teks");
+  const pWa = document.getElementById("pilihan-wa");
+  const pNota = document.getElementById("pilihan-nota");
+
+  function pilih(id) {
+    const k = KATEGORI.find(x => x.id === id);
+    rak.querySelectorAll(".box").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === id)));
+    const lower = k.nama.toLowerCase();
+    pJudul.textContent = k.nama;
+    pTeks.textContent = k.id === "sparepart"
+      ? "Sebutkan barang dan mereknya, kami cek sparepart yang cocok."
+      : `Tanyakan model ${lower} yang ada, stok dan harga terbaru. Rusak? Bisa juga diservice.`;
+    pWa.textContent = k.id === "sparepart" ? "Tanya sparepart" : `Tanya stok ${lower}`;
+    pWa.href = waLink(k.id === "sparepart"
+      ? "Halo Toko Usaha Baru, saya mau tanya sparepart untuk: "
+      : `Halo Toko Usaha Baru, saya mau tanya stok dan harga ${lower}.`);
+    pNota.dataset.id = id;
+  }
+  rak.addEventListener("click", e => {
+    const b = e.target.closest(".box");
+    if (b) pilih(b.dataset.id);
+  });
+  pilih("kipas");
+
+  // Order note
+  const form = document.getElementById("form");
+  const barang = document.getElementById("barang");
+  const merek = document.getElementById("merek");
+  barang.innerHTML = KATEGORI.map(k => `<option>${k.nama}</option>`).join("") + "<option>Lainnya</option>";
+  merek.innerHTML = '<option value="">Belum tahu</option>' + MEREK.map(m => `<option>${m}</option>`).join("") + "<option>Merek lain</option>";
+  barang.value = "Kipas angin";
+
+  const out = {
+    keperluan: document.getElementById("n-keperluan"),
+    barang: document.getElementById("n-barang"),
+    merek: document.getElementById("n-merek"),
+    detail: document.getElementById("n-detail"),
+    nama: document.getElementById("n-nama")
+  };
+  const kirim = document.getElementById("kirim");
+
+  function isi(el, val, kosong) {
+    el.textContent = val || kosong;
+    el.classList.toggle("empty", !val);
+  }
+  function render() {
+    const d = new FormData(form);
+    const v = {
+      keperluan: d.get("keperluan"),
+      barang: d.get("barang"),
+      merek: d.get("merek"),
+      detail: String(d.get("detail") || "").trim(),
+      nama: String(d.get("nama") || "").trim()
+    };
+    isi(out.keperluan, v.keperluan, "");
+    isi(out.barang, v.barang, "");
+    isi(out.merek, v.merek, "belum tahu");
+    isi(out.detail, v.detail, "…");
+    isi(out.nama, v.nama, "…");
+
+    const lines = [`Halo Toko Usaha Baru${v.nama ? `, saya ${v.nama}` : ""}.`, "",
+      `Keperluan: ${v.keperluan}`, `Barang: ${v.barang}`];
+    if (v.merek) lines.push(`Merek: ${v.merek}`);
+    if (v.detail) lines.push(`Detail: ${v.detail}`);
+    kirim.href = waLink(lines.join("\n"));
+  }
+  form.addEventListener("input", render);
+  form.addEventListener("change", render);
+  form.addEventListener("submit", e => e.preventDefault());
+  render();
+
+  function setKeperluan(val) {
+    const r = form.querySelector(`input[name="keperluan"][value="${val}"]`);
+    if (r) r.checked = true;
+  }
+  pNota.addEventListener("click", () => {
+    const k = KATEGORI.find(x => x.id === pNota.dataset.id);
+    setKeperluan(k.id === "sparepart" ? "Cari sparepart" : "Beli barang");
+    barang.value = k.id === "sparepart" ? "Lainnya" : k.nama;
+    render();
+  });
+  document.getElementById("ke-service").addEventListener("click", () => { setKeperluan("Service"); render(); });
+
+  // Plain WA links get a short greeting
+  document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink("Halo Toko Usaha Baru, "); });
+})();
+</script>
+</body>
+</html>
