@@ -421,18 +421,80 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
   @keyframes ink { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 }
 
-/* Location */
-.visit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 56px; align-items: stretch; }
-.visit dl { margin: 32px 0 0; display: grid; gap: 20px; }
-.visit dt { font-size: 14px; color: var(--text-3); }
-.visit dd { margin: 2px 0 0; font-size: 19px; font-weight: 500; color: var(--chalk); }
-.visit dd a { text-decoration-thickness: 1px; text-underline-offset: 3px; }
-.visit .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.map { border-radius: 16px; overflow: hidden; border: 1px solid var(--hair); min-height: 380px; background: #1d4535; }
-.map iframe { width: 100%; height: 100%; min-height: 380px; border: 0; }
-.visit .status { color: var(--text-2); }
-.visit .status[data-open="true"] { color: #9edbb8; }
-.visit .status[data-open="true"]::before { background: #5cc98f; }
+/* Location: the shop front, with the map behind a rolling door */
+.storefront { filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .35)); }
+.sf-sign {
+  position: relative; display: flex; justify-content: space-between; align-items: center; gap: 16px 24px; flex-wrap: wrap;
+  background: var(--board); color: var(--chalk);
+  border-radius: 12px 12px 0 0; padding: 24px 48px 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .06);
+}
+.bolt {
+  position: absolute; width: 12px; height: 12px; border-radius: 50%;
+  background: #2c5c48; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12);
+}
+.bolt::after { content: ""; position: absolute; left: 2px; right: 2px; top: 5px; height: 2px; background: rgba(0, 0, 0, .3); transform: rotate(35deg); }
+.bolt.tl { top: 16px; left: 16px; } .bolt.tr { top: 16px; right: 16px; }
+.sf-small { display: block; font-size: 15px; color: var(--text-2); }
+.sf-name {
+  display: block; margin-top: 2px;
+  font-size: clamp(44px, 6.4vw, 88px); line-height: .88; font-weight: 800;
+  font-variation-settings: "wdth" 75; letter-spacing: -.01em; color: var(--paint);
+}
+.sf-status { margin: 0; padding: 8px 14px; border-radius: 10px; background: rgba(0, 0, 0, .2); font-size: 15px; }
+.storefront .status { color: var(--text-2); }
+.storefront .status[data-open="true"], .visit .status[data-open="true"] { color: #9edbb8; }
+.storefront .status[data-open="true"]::before { background: #5cc98f; }
+
+.sf-window {
+  position: relative; overflow: hidden;
+  aspect-ratio: 16 / 7; min-height: 360px;
+  border: 12px solid #252b29; border-top-width: 0; border-radius: 0 0 12px 12px;
+  background: #1d4535;
+}
+.sf-window iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+/* Housing the door rolls into */
+.sf-window::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 16px; z-index: 2;
+  background: linear-gradient(#3c4341, #2a302e); box-shadow: 0 2px 4px rgba(0, 0, 0, .35);
+}
+.shutter {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  transform: translateY(-101%);
+  background: repeating-linear-gradient(to bottom, #c5cac8 0 15px, #a3a9a7 15px 17px, #d6dad8 17px 19px, #c5cac8 19px 20px);
+  box-shadow: inset 0 -18px 0 #8b928f, inset 0 -20px 0 #747b78;
+}
+.has-page-js .shutter { transform: translateY(0); }
+.shutter-handle {
+  position: absolute; left: 50%; bottom: 30px; width: 72px; height: 10px; margin-left: -36px;
+  border-radius: 5px; background: #6a716e; box-shadow: inset 0 2px 0 rgba(0, 0, 0, .25);
+}
+
+.visit { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr) minmax(0, 1.1fr); gap: 56px; margin-top: 56px; }
+.visit h3 { font-size: 15px; font-weight: 600; color: var(--text-3); margin-bottom: 12px; }
+.visit-big { font-size: 22px; line-height: 1.4; font-weight: 500; color: var(--chalk); }
+.visit-note { margin-top: 8px; font-size: 15px; color: var(--text-2); }
+.visit .btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.week { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.week li {
+  display: flex; justify-content: space-between; gap: 16px; padding: 7px 12px; border-radius: 8px;
+  font-size: 16px; color: var(--text-2); font-variant-numeric: tabular-nums;
+}
+.week li.off { color: var(--text-3); }
+.week li[aria-current] { background: rgba(242, 194, 48, .12); color: var(--chalk); font-weight: 600; box-shadow: inset 3px 0 0 var(--paint); }
+.today { margin-left: 8px; font-size: 13px; font-weight: 500; color: var(--paint); }
+.quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.chip {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 10px;
+  border: 1px solid rgba(236, 230, 210, .24); color: var(--chalk); text-decoration: none; font-weight: 500;
+  transition: border-color .15s var(--ease), color .15s var(--ease), background-color .15s var(--ease);
+}
+.chip:hover { border-color: var(--paint); color: var(--paint); background: rgba(242, 194, 48, .06); }
+.visit-wa { margin-top: 20px; }
+.visit-wa a { color: var(--chalk); font-weight: 600; text-underline-offset: 3px; }
+
+/* Phone dock: WhatsApp and directions always within thumb reach */
+.dock { display: none; }
 
 .foot { margin-top: 128px; background: #0f2a1f; border-top: 1px solid var(--hair); color: var(--chalk); padding: 40px 0; }
 .foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px 32px; font-size: 15px; color: var(--text-2); }
@@ -497,7 +559,10 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
   .has-webgl .ch-intro .sign-line { display: none; }
 }
 @media (max-width: 960px) {
-  .order, .visit { grid-template-columns: 1fr; }
+  .order { grid-template-columns: 1fr; }
+  .visit { grid-template-columns: 1fr 1fr; gap: 40px; }
+  .visit-col:last-child { grid-column: 1 / -1; }
+  .sf-window { aspect-ratio: 4 / 3; }
   .nota-wrap { position: static; max-width: 460px; }
   .order { gap: 48px; }
 }
@@ -531,6 +596,23 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
   .pick-actions .btn { flex: 1 1 100%; }
   .row2 { grid-template-columns: 1fr; }
   .nota { padding: 20px; }
+  .visit { grid-template-columns: 1fr; gap: 40px; }
+  .sf-sign { padding: 20px 24px 16px; }
+  .bolt { display: none; }
+  .sf-window { aspect-ratio: 3 / 4; min-height: 0; border-width: 0 8px 8px; }
+  .has-page-js body { padding-bottom: 88px; }
+  .has-page-js .dock {
+    position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30;
+    display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; padding: 8px;
+    border-radius: 16px; background: rgba(14, 38, 28, .96); border: 1px solid var(--hair);
+    box-shadow: 0 16px 32px -12px rgba(0, 0, 0, .7);
+    transform: translateY(calc(100% + 24px)); visibility: hidden;
+    transition: transform .35s var(--ease), visibility 0s linear .35s;
+  }
+  .dock .btn { min-height: 48px; padding: 0 12px; font-size: 15px; }
+  .dock-on .dock { transform: none; visibility: visible; transition: transform .35s var(--ease); }
+  .top .btn { transition: opacity .25s var(--ease); }
+  .dock-on .top .btn { opacity: 0; pointer-events: none; visibility: hidden; }
 }
 </style>
 </head>
@@ -758,22 +840,64 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
 
   <section class="sec" id="lokasi" aria-labelledby="lokasi-judul">
     <div class="wrap">
-      <div class="visit">
-        <div>
-          <h2 id="lokasi-judul" class="h2" data-reveal>Datang ke toko</h2>
-          <dl>
-            <div><dt>Alamat</dt><dd>Jl. Gapura Pasar No. 8<br>Pasar Jatinegara, Jakarta 13310</dd></div>
-            <div><dt>Di Google Maps</dt><dd>Usaha Baru (UB Elektronik)</dd></div>
-            <div><dt>Jam buka</dt><dd>Senin–Sabtu, 09.00–17.00 WIB<br>Minggu tutup<span class="status" data-status hidden></span></dd></div>
-            <div><dt>WhatsApp</dt><dd><a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></dd></div>
-          </dl>
-          <div class="btns">
-            <a class="btn btn-paint" href="https://www.google.com/maps/search/?api=1&amp;query=Usaha%20Baru%20UB%20Elektronik%20Pasar%20Jatinegara%20Jakarta" target="_blank" rel="noopener">Buka di Google Maps</a>
+      <div class="sec-head">
+        <h2 id="lokasi-judul" data-reveal>Datang ke toko</h2>
+        <p>Buka Senin sampai Sabtu. Kalau mau memastikan barangnya ada, tanya dulu lewat WhatsApp sebelum berangkat.</p>
+      </div>
+
+      <div class="storefront">
+        <div class="sf-sign">
+          <span class="bolt tl" aria-hidden="true"></span><span class="bolt tr" aria-hidden="true"></span>
+          <div>
+            <span class="sf-small">UB Elektronik</span>
+            <span class="sf-name" translate="no">Usaha Baru</span>
           </div>
+          <span class="status sf-status" data-status hidden></span>
         </div>
-        <div class="map">
+        <div class="sf-window">
           <iframe title="Peta lokasi Toko Usaha Baru di Pasar Jatinegara" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
             src="https://maps.google.com/maps?q=Usaha%20Baru%20UB%20Elektronik%20Pasar%20Jatinegara%20Jakarta&amp;z=17&amp;output=embed"></iframe>
+          <div class="shutter" aria-hidden="true"><span class="shutter-handle"></span></div>
+        </div>
+      </div>
+
+      <div class="visit">
+        <div class="visit-col">
+          <h3>Alamat</h3>
+          <p class="visit-big">Jl. Gapura Pasar No. 8<br>Pasar Jatinegara, Jakarta 13310</p>
+          <p class="visit-note">Di Google Maps: Usaha Baru (UB Elektronik)</p>
+          <div class="btns">
+            <a class="btn btn-paint" href="https://www.google.com/maps/dir/?api=1&amp;destination=Usaha%20Baru%20UB%20Elektronik%20Pasar%20Jatinegara%20Jakarta" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10.5a6 6 0 0 1 12 0C18 15.8 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+              Rute ke toko
+            </a>
+            <a class="btn btn-line" href="https://www.google.com/maps/search/?api=1&amp;query=Usaha%20Baru%20UB%20Elektronik%20Pasar%20Jatinegara%20Jakarta" target="_blank" rel="noopener">Buka di Google Maps</a>
+          </div>
+        </div>
+
+        <div class="visit-col">
+          <h3>Jam buka</h3>
+          <ol class="week" aria-label="Jam buka per hari, waktu Jakarta">
+            <li data-day="Mon"><span>Senin</span><span>09.00–17.00</span></li>
+            <li data-day="Tue"><span>Selasa</span><span>09.00–17.00</span></li>
+            <li data-day="Wed"><span>Rabu</span><span>09.00–17.00</span></li>
+            <li data-day="Thu"><span>Kamis</span><span>09.00–17.00</span></li>
+            <li data-day="Fri"><span>Jumat</span><span>09.00–17.00</span></li>
+            <li data-day="Sat"><span>Sabtu</span><span>09.00–17.00</span></li>
+            <li data-day="Sun" class="off"><span>Minggu</span><span>Tutup</span></li>
+          </ol>
+        </div>
+
+        <div class="visit-col">
+          <h3>Mau tanya apa?</h3>
+          <p class="visit-note">Pilih satu, pesannya sudah tertulis di WhatsApp. Tinggal tambahkan detailnya.</p>
+          <div class="quick">
+            <a class="chip" data-wa="Halo Toko Usaha Baru, saya mau tanya stok dan harga barang: " href="https://wa.me/628159908547" target="_blank" rel="noopener">Stok dan harga</a>
+            <a class="chip" data-wa="Halo Toko Usaha Baru, saya mau tanya sparepart untuk: " href="https://wa.me/628159908547" target="_blank" rel="noopener">Sparepart</a>
+            <a class="chip" data-wa="Halo Toko Usaha Baru, saya mau tanya service untuk: " href="https://wa.me/628159908547" target="_blank" rel="noopener">Service barang</a>
+            <a class="chip js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">Pertanyaan lain</a>
+          </div>
+          <p class="visit-note visit-wa">WhatsApp <a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></p>
         </div>
       </div>
     </div>
@@ -787,6 +911,17 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
     <div>WhatsApp <a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></div>
   </div>
 </footer>
+
+<div class="dock" role="group" aria-label="Hubungi toko">
+  <a class="btn btn-paint js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>
+    Chat WhatsApp
+  </a>
+  <a class="btn btn-line" href="https://www.google.com/maps/dir/?api=1&amp;destination=Usaha%20Baru%20UB%20Elektronik%20Pasar%20Jatinegara%20Jakarta" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10.5a6 6 0 0 1 12 0C18 15.8 12 21 12 21Z"/><circle cx="12" cy="10.5" r="2.2"/></svg>
+    Rute ke toko
+  </a>
+</div>
 
 <script src="/app.js" defer></script>
 <script type="module" src="/js/story.js"></script>

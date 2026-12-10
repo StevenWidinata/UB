@@ -137,6 +137,16 @@
     el.textContent = teks; el.dataset.open = String(buka); el.hidden = false;
   });
 
+  // Today in the opening-hours list
+  document.querySelectorAll(".week li").forEach(li => {
+    if (li.dataset.day !== day) return;
+    li.setAttribute("aria-current", "date");
+    const tag = document.createElement("span");
+    tag.className = "today";
+    tag.textContent = "hari ini";
+    li.firstElementChild.appendChild(tag);
+  });
+
   // Plain WA links get a short greeting
   document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink("Halo Toko Usaha Baru, "); });
   // Chapter links carry their own opening line

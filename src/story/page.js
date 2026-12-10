@@ -11,6 +11,8 @@ export function initPage({ reduced, finePointer }) {
   brands(reduced);
   nota(reduced, finePointer);
   rail(reduced);
+  shutter(reduced);
+  dock();
 }
 
 // Headlines: each word rises out of its own mask, once
@@ -189,4 +191,34 @@ function rail(reduced) {
   ScrollTrigger.create({ start: 0, end: "max", onUpdate: update, onRefresh: () => { measure(); update(); } });
   measure();
   update();
+}
+
+// The rolling door over the map rolls up as the shop front comes into view
+function shutter(reduced) {
+  const door = document.querySelector(".shutter");
+  if (!door) return;
+  if (reduced) { door.style.transform = "translateY(-101%)"; return; }
+  gsap.fromTo(door, { yPercent: 0 }, {
+    yPercent: -101, ease: "none",
+    scrollTrigger: { trigger: ".sf-window", start: "top 88%", end: "top 45%", scrub: 0.5 }
+  });
+}
+
+// Phone dock: appears once the opening buttons are scrolled away,
+// steps aside while someone is typing in the form
+function dock() {
+  const root = document.documentElement;
+  const opening = document.querySelector(".ch-intro .sign-actions");
+  let past = !opening, typing = false;
+  const sync = () => root.classList.toggle("dock-on", past && !typing);
+  if (opening) {
+    new IntersectionObserver(([en]) => {
+      past = !en.isIntersecting && en.boundingClientRect.top < 0;
+      sync();
+    }).observe(opening);
+  }
+  const field = el => el.matches?.("input[type=text], textarea, select");
+  document.addEventListener("focusin", e => { if (field(e.target)) { typing = true; sync(); } });
+  document.addEventListener("focusout", e => { if (field(e.target)) { typing = false; sync(); } });
+  sync();
 }
