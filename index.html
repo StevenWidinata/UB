@@ -81,6 +81,9 @@ html, body { background: #eceee9; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { color-scheme: light; scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+html.lenis, html.lenis body { height: auto; }
+.lenis-smooth { scroll-behavior: auto !important; }
+.lenis-stopped { overflow: clip; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body {
   margin: 0;
@@ -108,12 +111,13 @@ section[id] { scroll-margin-top: 80px; }
 }
 .skip:focus { top: 12px; }
 
-/* Header */
+/* Header: a strip of the signboard */
 .top {
   position: sticky; top: 0; z-index: 20;
-  background: rgba(236, 238, 233, .92);
+  background: rgba(20, 50, 38, .96);
   backdrop-filter: saturate(1.2) blur(8px);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(236, 230, 210, .1);
+  color: var(--chalk);
 }
 .top .wrap { display: flex; align-items: center; gap: 24px; height: 64px; }
 .brand {
@@ -124,11 +128,11 @@ section[id] { scroll-margin-top: 80px; }
 .brand svg { width: 28px; height: 28px; flex: none; }
 .nav { display: flex; gap: 4px; margin-left: auto; }
 .nav a {
-  text-decoration: none; color: var(--ink-2); font-size: 15px;
+  text-decoration: none; color: rgba(236, 230, 210, .78); font-size: 15px;
   padding: 8px 12px; border-radius: 8px;
   transition: color .15s var(--ease), background-color .15s var(--ease);
 }
-.nav a:hover { color: var(--ink); background: rgba(24, 33, 29, .06); }
+.nav a:hover { color: var(--chalk); background: rgba(236, 230, 210, .08); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -149,62 +153,124 @@ section[id] { scroll-margin-top: 80px; }
 .btn-ghost:hover { border-color: rgba(24, 33, 29, .3); }
 .top .btn { min-height: 40px; padding: 0 16px; font-size: 15px; }
 
-/* Hero: the signboard */
-.hero { padding: 32px 0 24px; }
-.board {
+/* Story: the stall's pegboard wall at night, with a 3D appliance on it */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.story {
+  --wall: #173a2c;
   position: relative;
-  background: var(--board);
   color: var(--chalk);
-  border-radius: 12px;
-  padding: 56px 64px 52px;
-  display: grid;
-  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 32px;
-  align-items: center;
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .06) inset, 0 24px 48px -32px rgba(24, 33, 29, .55);
+  background-color: var(--wall);
+  background-image:
+    radial-gradient(circle, rgba(4, 18, 12, .6) 0 2.6px, transparent 3.2px),
+    radial-gradient(circle, rgba(236, 230, 210, .07) 0 2.8px, transparent 3.4px);
+  background-size: 32px 32px, 32px 32px;
+  background-position: 0 0, 0 1.5px;
 }
-.bolt {
-  position: absolute; width: 12px; height: 12px; border-radius: 50%;
-  background: #2c5c48; box-shadow: inset 0 -1px 0 rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12);
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.stage::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(11, 33, 24, .78) 0%, rgba(11, 33, 24, .35) 38%, rgba(11, 33, 24, 0) 58%),
+    linear-gradient(0deg, rgba(11, 33, 24, .6) 0%, rgba(11, 33, 24, 0) 26%);
 }
-.bolt::after { content: ""; position: absolute; left: 2px; right: 2px; top: 5px; height: 2px; background: rgba(0, 0, 0, .3); transform: rotate(35deg); }
-.bolt.tl { top: 16px; left: 16px; } .bolt.tr { top: 16px; right: 16px; }
-.bolt.bl { bottom: 16px; left: 16px; } .bolt.br { bottom: 16px; right: 16px; }
+.stage-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.stage-fallback {
+  position: absolute; right: 6vw; top: 50%; transform: translateY(-50%);
+  width: min(38vw, 440px); color: var(--chalk); opacity: .85;
+}
+.stage-fallback svg { width: 100%; height: auto; }
+.has-webgl .stage-fallback { display: none; }
+.stage-labels { position: absolute; inset: 0; pointer-events: none; }
+.part-label {
+  position: absolute; left: 0; top: 0; opacity: 0;
+  margin: -15px 0 0 18px; padding: 4px 10px;
+  font-size: 14px; font-weight: 600; line-height: 20px; white-space: nowrap; color: var(--chalk);
+  background: rgba(14, 38, 28, .88); border: 1px solid rgba(236, 230, 210, .16); border-radius: 8px;
+  will-change: transform, opacity;
+}
+.part-label::before {
+  content: ""; position: absolute; left: -14px; top: 50%; width: 8px; height: 8px; margin-top: -4px;
+  border-radius: 50%; background: var(--paint); box-shadow: 0 0 0 3px rgba(14, 38, 28, .7);
+}
+.stage-hint {
+  position: absolute; left: 72%; bottom: 7vh; transform: translateX(-50%);
+  display: none; align-items: center; gap: 10px;
+  font-size: 14px; color: rgba(236, 230, 210, .72); white-space: nowrap;
+  transition: opacity .4s var(--ease);
+}
+.stage-hint::before, .stage-hint::after { content: ""; width: 24px; height: 1px; background: currentColor; opacity: .6; }
+.has-webgl .stage-hint { display: flex; }
+.stage-hint.is-hidden { opacity: 0; }
+
+.rail {
+  position: absolute; right: 28px; top: 50%; transform: translateY(-50%); z-index: 2;
+  display: none; flex-direction: column; align-items: flex-end;
+}
+.rail a {
+  display: flex; align-items: center; gap: 12px; min-height: 32px;
+  font-size: 13px; color: rgba(236, 230, 210, .5); text-decoration: none;
+  transition: color .2s var(--ease);
+}
+.rail a::after {
+  content: ""; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid currentColor;
+  transition: background-color .2s var(--ease), transform .2s var(--ease);
+}
+.rail a span { opacity: 0; transform: translateX(4px); transition: opacity .2s var(--ease), transform .2s var(--ease); }
+.rail:hover a span, .rail a:focus-visible span, .rail a[aria-current] span { opacity: 1; transform: none; }
+.rail a:hover { color: var(--chalk); }
+.rail a[aria-current] { color: var(--paint); }
+.rail a[aria-current]::after { background: var(--paint); transform: scale(1.2); }
+
+.chapters { position: relative; z-index: 1; margin-top: -100vh; margin-top: -100svh; }
+.ch { min-height: 118vh; min-height: 118svh; display: flex; align-items: center; }
+.ch-intro { min-height: 100vh; min-height: 100svh; padding-top: 32px; }
+.ch .wrap { width: min(1200px, 100% - 48px); }
+.ch-copy { max-width: min(500px, 44vw); }
+.ch-intro .ch-copy { max-width: min(640px, 54vw); }
+.ch h2 {
+  font-size: clamp(48px, 6.4vw, 96px); line-height: .92; font-weight: 800;
+  font-variation-settings: "wdth" 76; letter-spacing: -.01em; color: var(--paint);
+}
+#perbaikan { min-height: 100vh; min-height: 100svh; }
+#perbaikan h2 { font-size: clamp(36px, 4.4vw, 60px); line-height: 1; }
+.ch p { margin-top: 20px; font-size: 19px; line-height: 1.5; color: rgba(236, 230, 210, .86); max-width: 40ch; }
+.ch-copy > .btn { margin-top: 28px; }
 
 .sign-sub { display: block; font-size: 20px; line-height: 1.3; font-weight: 500; color: var(--chalk); }
 .sign-name {
   display: block;
-  font-size: clamp(64px, 10.5vw, 156px);
+  font-size: clamp(72px, 11vw, 168px);
   line-height: .86;
   font-weight: 800;
   font-variation-settings: "wdth" 75;
   letter-spacing: -.01em;
   color: var(--paint);
-  margin-top: 4px;
+  margin-top: 8px;
 }
-.sign-line {
-  margin-top: 24px; max-width: 34ch;
-  font-size: 20px; line-height: 1.45; color: var(--chalk);
-}
+.sign-letters { display: inline-block; overflow: hidden; padding-bottom: .04em; white-space: nowrap; }
+.sign-letters .ltr { display: inline-block; }
+.ch .sign-line { margin-top: 24px; max-width: 34ch; font-size: 20px; line-height: 1.45; color: var(--chalk); }
 .sign-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.sign-art { color: var(--chalk); justify-self: end; width: 100%; max-width: 420px; }
-.sign-art svg { width: 100%; height: auto; }
 
 .facts {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 24px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px;
+  margin: 40px 0 0; padding: 20px 0 0; border-top: 1px solid rgba(236, 230, 210, .14);
 }
-.facts div { padding: 4px 24px; border-left: 1px solid var(--line); }
-.facts div:first-child { border-left: 0; padding-left: 0; }
-.facts dt { font-size: 14px; color: var(--ink-3); }
-.facts dd { margin: 2px 0 0; font-size: 17px; font-weight: 500; }
+.facts dt { font-size: 14px; color: rgba(236, 230, 210, .62); }
+.facts dd { margin: 2px 0 0; font-size: 16px; font-weight: 500; }
 .status { display: flex; align-items: center; gap: 8px; margin-top: 4px; font-size: 14px; font-weight: 400; color: var(--ink-3); }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #a3aca7; flex: none; }
 .status[data-open="true"] { color: #2d6a4c; }
 .status[data-open="true"]::before { background: #2f8a5c; }
 .status[hidden] { display: none; }
-.facts a { text-decoration: none; }
-.facts a:hover { text-decoration: underline; text-underline-offset: 3px; }
+.story .status { color: rgba(236, 230, 210, .7); }
+.story .status[data-open="true"] { color: #9edbb8; }
+.story .status[data-open="true"]::before { background: #5cc98f; }
+
+@media (min-width: 961px) {
+  .has-webgl .rail { display: flex; }
+  .ch .wrap { padding-right: 120px; }
+}
 
 /* Sections */
 .sec { padding: 96px 0 0; }
@@ -273,20 +339,6 @@ section[id] { scroll-margin-top: 80px; }
 .brands p.note { color: var(--ink-3); font-size: 15px; margin-top: 4px; }
 .brand-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; }
 .brand-list li { font-size: clamp(22px, 2.6vw, 30px); font-weight: 600; font-variation-settings: "wdth" 80; color: var(--ink); line-height: 1.3; }
-
-/* Service */
-.service {
-  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px;
-  border-top: 1px solid var(--line); padding-top: 48px;
-}
-.service h2 { font-size: clamp(32px, 4.2vw, 48px); line-height: 1.05; font-weight: 600; font-variation-settings: "wdth" 85; letter-spacing: -.01em; }
-.service-body .lead { margin-top: 20px; }
-.service-body p { color: var(--ink-2); max-width: 48ch; }
-.service-body p + p { margin-top: 16px; }
-.service-body .btn { margin-top: 28px; }
-.service-list { list-style: none; margin: 0; align-self: center; padding: 0; border-top: 1px solid var(--line); }
-.service-list li { display: flex; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
-.service-list svg { width: 20px; height: 20px; color: var(--ink-3); flex: none; }
 
 /* Order note (signature) */
 .order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 48px; align-items: start; }
@@ -361,20 +413,32 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
 .foot strong { color: var(--paint); font-weight: 700; font-variation-settings: "wdth" 80; font-size: 20px; display: block; }
 .foot a { color: var(--chalk); }
 
-/* Load entrance: the board only */
-@media (prefers-reduced-motion: no-preference) {
-  .sign-art { animation: rise .7s var(--ease) .1s both; }
-  @keyframes rise { from { opacity: 0; transform: translateY(12px); } }
-}
 @media (prefers-reduced-motion: reduce) {
   .box, .btn, .box-face { transition: none; }
 }
 
 /* Responsive */
+/* Portrait screens: object in the upper half, each chapter's copy on a panel below it */
+@media (max-aspect-ratio: 21/20) {
+  .stage::before { background: linear-gradient(0deg, rgba(11, 33, 24, .7) 0%, rgba(11, 33, 24, 0) 45%); }
+  .stage-fallback { right: auto; left: 50%; top: 10vh; transform: translateX(-50%); width: min(76vw, 360px); }
+  .stage-hint { left: 50%; bottom: auto; top: 80px; }
+  .part-label { font-size: 12px; line-height: 16px; padding: 3px 8px; }
+  .ch { min-height: 112svh; align-items: flex-end; padding-bottom: 10svh; }
+  .ch-intro { padding: 0 0 24px; }
+  .ch-copy, .ch-intro .ch-copy { max-width: none; }
+  .ch:not(.ch-intro) .ch-copy {
+    padding: 20px; border-radius: 16px;
+    background: rgba(14, 38, 28, .9); border: 1px solid rgba(236, 230, 210, .1);
+  }
+  .ch h2 { font-size: clamp(40px, 11vw, 64px); }
+  #perbaikan h2 { font-size: clamp(30px, 8vw, 44px); }
+  .ch p { font-size: 17px; margin-top: 12px; }
+  .ch-copy > .btn { margin-top: 20px; }
+  .has-webgl .ch-intro .sign-line { display: none; }
+}
 @media (max-width: 960px) {
-  .board { grid-template-columns: 1fr; padding: 44px 36px 40px; }
-  .sign-art { justify-self: start; max-width: 320px; order: -1; }
-  .order, .visit, .service { grid-template-columns: 1fr; }
+  .order, .visit { grid-template-columns: 1fr; }
   .nota { position: static; transform: none; }
   .brands { grid-template-columns: 1fr; gap: 16px; }
 }
@@ -383,13 +447,12 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
   .wrap { width: min(1200px, 100% - 32px); }
   .nav { display: none; }
   .top .btn { margin-left: auto; }
-  .hero { padding-top: 16px; }
-  .board { padding: 36px 24px 32px; }
-  .sign-art { display: none; }
-  .sign-sub, .sign-line { font-size: 18px; }
+  .sign-sub { font-size: 16px; }
+  .sign-name { font-size: clamp(64px, 19vw, 96px); }
+  .sign-actions { margin-top: 20px; }
   .sign-actions .btn { flex: 1 1 100%; }
-  .facts { grid-template-columns: 1fr; gap: 12px; }
-  .facts div { border-left: 0; padding: 0 0 12px; border-bottom: 1px solid var(--line); }
+  .facts { grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; padding-top: 16px; }
+  .facts dd { font-size: 14px; }
   .sec { padding-top: 72px; }
   .sec-head { grid-template-columns: 1fr; gap: 12px; margin-bottom: 28px; }
   .shelf { margin-inline: -16px; padding: 0; }
@@ -415,16 +478,16 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#" aria-label="Toko Usaha Baru, ke atas">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#1f4a38"/><path d="M9 8v10a7 7 0 0 0 14 0V8" fill="none" stroke="#f2c230" stroke-width="4"/></svg>
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="6" fill="#f2c230"/><path d="M9 8v10a7 7 0 0 0 14 0V8" fill="none" stroke="#173a2c" stroke-width="4"/></svg>
       <span translate="no">Usaha Baru</span>
     </a>
     <nav class="nav" aria-label="Menu utama">
       <a href="#produk">Produk</a>
-      <a href="#service">Service</a>
+      <a href="#perbaikan">Service</a>
       <a href="#pesan">Pesan</a>
       <a href="#lokasi">Lokasi</a>
     </nav>
-    <a class="btn btn-board js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">
+    <a class="btn btn-paint js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>
       Chat WhatsApp
     </a>
@@ -432,63 +495,109 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
 </header>
 
 <main id="main">
-  <section class="hero" aria-labelledby="judul">
-    <div class="wrap">
-      <div class="board">
-        <span class="bolt tl" aria-hidden="true"></span><span class="bolt tr" aria-hidden="true"></span>
-        <span class="bolt bl" aria-hidden="true"></span><span class="bolt br" aria-hidden="true"></span>
-        <div>
-          <h1 id="judul">
-            <span class="sign-sub">Toko elektronik di Pasar Jatinegara sejak 1970</span>
-            <span class="sign-name" translate="no">Usaha Baru</span>
-          </h1>
-          <p class="sign-line">Kompor gas, kipas angin, blender, mixer dan sparepart. Barang elektronik yang rusak juga bisa diservice di sini.</p>
-          <div class="sign-actions">
-            <a class="btn btn-paint js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>
-              Chat WhatsApp
-            </a>
-            <a class="btn btn-line" href="#lokasi">Lihat lokasi toko</a>
+  <section class="story" data-story aria-labelledby="judul">
+    <div class="stage">
+      <canvas class="stage-canvas" aria-hidden="true"></canvas>
+      <div class="stage-fallback" aria-hidden="true">
+        <!-- Painted line art, shown when the 3D stage cannot run -->
+        <svg viewBox="0 0 420 340" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="120" cy="104" r="80"/><circle cx="120" cy="104" r="64" stroke-width="1.6" opacity=".55"/>
+          <path d="M120 24v160M40 104h160M63.4 47.4l113.2 113.2M176.6 47.4L63.4 160.6" stroke-width="1.4" opacity=".35"/>
+          <path d="M120 104c-6-30 4-52 26-58 14 18 4 46-26 58ZM120 104c28-10 52-2 58 20-16 14-44 8-58-20ZM120 104c20 22 18 48-2 60-20-8-22-38 2-60ZM120 104c-26 10-50 2-56-20 16-14 44-8 56 20Z" fill="currentColor" fill-opacity=".14"/>
+          <circle cx="120" cy="104" r="12" fill="#173a2c"/><path d="M110 184h20v20h-20zM120 204v100M84 316c0-8 16-12 36-12s36 4 36 12M80 318h80"/>
+          <rect x="212" y="240" width="196" height="64" rx="8"/><path d="M212 260h196" stroke-width="1.6" opacity=".55"/>
+          <circle cx="262" cy="282" r="9"/><circle cx="358" cy="282" r="9"/>
+          <ellipse cx="262" cy="228" rx="38" ry="9"/><ellipse cx="358" cy="228" rx="38" ry="9"/>
+          <path d="M224 228l-6 12M300 228l6 12M320 228l-6 12M396 228l6 12M222 304v10M398 304v10" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="stage-labels" aria-hidden="true"></div>
+      <p class="stage-hint" aria-hidden="true"></p>
+      <nav class="rail" aria-label="Bagian cerita toko">
+        <a href="#toko"><span>Toko</span></a>
+        <a href="#kipas"><span>Kipas angin</span></a>
+        <a href="#kompor"><span>Kompor gas</span></a>
+        <a href="#blender"><span>Blender</span></a>
+        <a href="#mixer"><span>Mixer</span></a>
+        <a href="#sparepart"><span>Sparepart</span></a>
+        <a href="#perbaikan"><span>Service</span></a>
+      </nav>
+    </div>
+
+    <div class="chapters">
+      <article class="ch ch-intro" id="toko" data-ch="0">
+        <div class="wrap">
+          <div class="ch-copy">
+            <h1 id="judul">
+              <span class="sign-sub">Toko elektronik di Pasar Jatinegara sejak 1970</span>
+              <span class="sign-name" translate="no"><span class="sr-only">Usaha Baru</span><span class="sign-letters" aria-hidden="true"><span class="ltr">U</span><span class="ltr">s</span><span class="ltr">a</span><span class="ltr">h</span><span class="ltr">a</span> <span class="ltr">B</span><span class="ltr">a</span><span class="ltr">r</span><span class="ltr">u</span></span></span>
+            </h1>
+            <p class="sign-line">Kompor gas, kipas angin, blender, mixer dan sparepart. Barang elektronik yang rusak juga bisa diservice di sini.</p>
+            <div class="sign-actions">
+              <a class="btn btn-paint js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-11.8 7L4 20l1.5-4.1A8 8 0 1 1 20 11.5Z"/></svg>
+                Chat WhatsApp
+              </a>
+              <a class="btn btn-line" href="#lokasi">Lihat lokasi toko</a>
+            </div>
+            <dl class="facts">
+              <div><dt>Alamat</dt><dd>Jl. Gapura Pasar No. 8, Pasar Jatinegara</dd></div>
+              <div><dt>Jam buka</dt><dd>Senin–Sabtu, 09.00–17.00 WIB<span class="status" data-status hidden></span></dd></div>
+            </dl>
           </div>
         </div>
-        <div class="sign-art" aria-hidden="true">
-          <!-- Painted line art: a stand fan beside a two-burner gas stove -->
-          <svg viewBox="0 0 420 340" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-            <g>
-              <circle cx="120" cy="104" r="80"/>
-              <circle cx="120" cy="104" r="64" stroke-width="1.6" opacity=".55"/>
-              <path d="M120 24v160M40 104h160M63.4 47.4l113.2 113.2M176.6 47.4L63.4 160.6" stroke-width="1.4" opacity=".35"/>
-              <path d="M120 104c-6-30 4-52 26-58 14 18 4 46-26 58Z" fill="currentColor" fill-opacity=".14"/>
-              <path d="M120 104c28-10 52-2 58 20-16 14-44 8-58-20Z" fill="currentColor" fill-opacity=".14"/>
-              <path d="M120 104c20 22 18 48-2 60-20-8-22-38 2-60Z" fill="currentColor" fill-opacity=".14"/>
-              <path d="M120 104c-26 10-50 2-56-20 16-14 44-8 56 20Z" fill="currentColor" fill-opacity=".14"/>
-              <circle cx="120" cy="104" r="12" fill="#1f4a38"/>
-              <path d="M110 184h20v20h-20z"/>
-              <path d="M120 204v100"/>
-              <path d="M84 316c0-8 16-12 36-12s36 4 36 12"/>
-              <path d="M80 318h80"/>
-            </g>
-            <g>
-              <rect x="212" y="240" width="196" height="64" rx="8"/>
-              <path d="M212 260h196" stroke-width="1.6" opacity=".55"/>
-              <circle cx="262" cy="282" r="9"/><path d="M262 276v6"/>
-              <circle cx="358" cy="282" r="9"/><path d="M358 276v6"/>
-              <ellipse cx="262" cy="228" rx="38" ry="9"/>
-              <ellipse cx="358" cy="228" rx="38" ry="9"/>
-              <ellipse cx="262" cy="226" rx="14" ry="3.5" stroke-width="2"/>
-              <ellipse cx="358" cy="226" rx="14" ry="3.5" stroke-width="2"/>
-              <path d="M224 228l-6 12M300 228l6 12M320 228l-6 12M396 228l6 12" stroke-width="2"/>
-              <path d="M222 304v10M398 304v10"/>
-            </g>
-          </svg>
-        </div>
-      </div>
+      </article>
 
-      <dl class="facts">
-        <div><dt>Alamat</dt><dd>Jl. Gapura Pasar No. 8, Pasar Jatinegara</dd></div>
-        <div><dt>Jam buka</dt><dd>Senin–Sabtu, 09.00–17.00 WIB<span class="status" data-status hidden></span></dd></div>
-        <div><dt>WhatsApp</dt><dd><a class="js-wa" href="https://wa.me/628159908547" target="_blank" rel="noopener">0815-9908-547</a></dd></div>
-      </dl>
+      <article class="ch" id="kipas" data-ch="1" aria-labelledby="kipas-judul">
+        <div class="wrap"><div class="ch-copy">
+          <h2 id="kipas-judul">Kipas angin</h2>
+          <p>Tanyakan model yang ada, stok dan harga terbaru. Stok di toko pasar cepat berganti, jadi kami jawab langsung lewat WhatsApp.</p>
+          <a class="btn btn-paint" data-wa="Halo Toko Usaha Baru, saya mau tanya stok dan harga kipas angin." href="https://wa.me/628159908547" target="_blank" rel="noopener">Tanya stok kipas angin</a>
+        </div></div>
+      </article>
+
+      <article class="ch" id="kompor" data-ch="2" aria-labelledby="kompor-judul">
+        <div class="wrap"><div class="ch-copy">
+          <h2 id="kompor-judul">Kompor gas</h2>
+          <p>Tanyakan model dan merek yang ada. Kompor yang apinya kecil atau susah menyala juga bisa dibawa untuk diservice.</p>
+          <a class="btn btn-paint" data-wa="Halo Toko Usaha Baru, saya mau tanya stok dan harga kompor gas." href="https://wa.me/628159908547" target="_blank" rel="noopener">Tanya stok kompor gas</a>
+        </div></div>
+      </article>
+
+      <article class="ch" id="blender" data-ch="3" aria-labelledby="blender-judul">
+        <div class="wrap"><div class="ch-copy">
+          <h2 id="blender-judul">Blender</h2>
+          <p>Untuk jus, sambal dan bumbu di dapur rumah. Gelas pecah atau pisau tumpul? Tanyakan sparepartnya sekalian.</p>
+          <a class="btn btn-paint" data-wa="Halo Toko Usaha Baru, saya mau tanya stok dan harga blender." href="https://wa.me/628159908547" target="_blank" rel="noopener">Tanya stok blender</a>
+        </div></div>
+      </article>
+
+      <article class="ch" id="mixer" data-ch="4" aria-labelledby="mixer-judul">
+        <div class="wrap"><div class="ch-copy">
+          <h2 id="mixer-judul">Mixer</h2>
+          <p>Untuk adonan kue dan roti di rumah. Tanyakan model, stok dan harga terbaru.</p>
+          <a class="btn btn-paint" data-wa="Halo Toko Usaha Baru, saya mau tanya stok dan harga mixer." href="https://wa.me/628159908547" target="_blank" rel="noopener">Tanya stok mixer</a>
+        </div></div>
+      </article>
+
+      <article class="ch" id="sparepart" data-ch="5" aria-labelledby="sparepart-judul">
+        <div class="wrap"><div class="ch-copy">
+          <h2 id="sparepart-judul">Sparepart</h2>
+          <p>Satu bagian rusak tidak berarti harus beli baru. Sebutkan barang dan mereknya, kami cek sparepart yang cocok.</p>
+          <a class="btn btn-paint" data-wa="Halo Toko Usaha Baru, saya mau tanya sparepart untuk: " href="https://wa.me/628159908547" target="_blank" rel="noopener">Tanya sparepart</a>
+        </div></div>
+      </article>
+
+      <article class="ch" id="perbaikan" data-ch="6" aria-labelledby="perbaikan-judul">
+        <div class="wrap"><div class="ch-copy">
+          <h2 id="perbaikan-judul">Terima service segala peralatan elektronik</h2>
+          <p>Kipas yang tidak berputar, kompor yang apinya kecil, blender atau mixer yang mati. Bawa langsung ke toko, atau tanya dulu lewat WhatsApp dengan foto barang dan keluhannya.</p>
+          <div class="sign-actions">
+            <a class="btn btn-paint js-ke-service" href="#pesan">Tulis keluhan barang</a>
+            <a class="btn btn-line" data-wa="Halo Toko Usaha Baru, saya mau tanya service untuk: " href="https://wa.me/628159908547" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+          </div>
+        </div></div>
+      </article>
     </div>
   </section>
 
@@ -523,24 +632,6 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
         <ul class="brand-list" translate="no">
           <li>Philips</li><li>Cosmos</li><li>Miyako</li><li>Maspion</li><li>Getra</li><li>Victon</li><li>Emstar</li><li>Zeppelin</li><li>Hock</li>
         </ul>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec" id="service" aria-labelledby="service-judul">
-    <div class="wrap">
-      <div class="service">
-        <div class="service-body">
-          <h2 id="service-judul" class="h2">Terima service segala peralatan elektronik</h2>
-          <p class="lead">Kipas yang tidak berputar, kompor yang apinya kecil, blender atau mixer yang mati. Bawa langsung ke toko, atau tanya dulu lewat WhatsApp dengan foto barang dan keluhannya.</p>
-          <a class="btn btn-board" href="#pesan" id="ke-service">Tulis keluhan barang</a>
-        </div>
-        <ul class="service-list" aria-label="Contoh barang yang bisa diservice">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>Kompor gas</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>Kipas angin</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>Blender dan mixer</li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4 2.6-2.6Z"/></svg>Peralatan elektronik lainnya</li>
-          </ul>
       </div>
     </div>
   </section>
@@ -634,5 +725,6 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
 </footer>
 
 <script src="/app.js" defer></script>
+<script type="module" src="/js/story.js"></script>
 </body>
 </html>

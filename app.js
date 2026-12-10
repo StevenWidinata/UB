@@ -113,7 +113,7 @@
     barang.value = k.id === "sparepart" ? "Lainnya" : k.nama;
     render();
   });
-  document.getElementById("ke-service").addEventListener("click", () => { setKeperluan("Service"); render(); });
+  document.querySelectorAll(".js-ke-service").forEach(a => a.addEventListener("click", () => { setKeperluan("Service"); render(); }));
 
   // Open / closed status in Jakarta time (Mon–Sat 09.00–17.00)
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", {
@@ -132,4 +132,6 @@
 
   // Plain WA links get a short greeting
   document.querySelectorAll(".js-wa").forEach(a => { a.href = waLink("Halo Toko Usaha Baru, "); });
+  // Chapter links carry their own opening line
+  document.querySelectorAll("[data-wa]").forEach(a => { a.href = waLink(a.dataset.wa); });
 })();

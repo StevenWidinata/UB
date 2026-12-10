@@ -1,2 +1,6 @@
 .env*
 .git
+node_modules
+src
+package.json
+package-lock.json
