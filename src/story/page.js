@@ -6,21 +6,31 @@ const CHAPTERS = ["Etalase", "Kipas angin", "Kompor gas", "Blender", "Mixer", "S
 
 export async function initPage({ reduced, finePointer, nextTask }) {
   document.documentElement.classList.add("has-page-js");
-  // One section effect per task: none of them is on the first screen
-  const steps = [
-    () => reveals(reduced), () => shelf(reduced), () => brands(reduced),
-    () => nota(reduced, finePointer), () => rail(reduced), () => shutter(reduced), () => dock()
-  ];
-  for (const step of steps) {
-    step();
-    await nextTask();
-  }
+  rail(reduced);
+  await nextTask();
+  dock();
+  // Each section's effects are set up about one screen before it scrolls into view,
+  // so loading the page only does the work for the first screen
+  whenNear("produk", s => { reveals(reduced, s); shelf(reduced); brands(reduced); });
+  whenNear("pesan", s => { reveals(reduced, s); nota(reduced, finePointer); });
+  whenNear("lokasi", s => { reveals(reduced, s); shutter(reduced); });
+}
+
+function whenNear(id, setup) {
+  const section = document.getElementById(id);
+  if (!section) return;
+  const io = new IntersectionObserver(([en]) => {
+    if (!en.isIntersecting) return;
+    io.disconnect();
+    setup(section);
+  }, { rootMargin: "100% 0px" });
+  io.observe(section);
 }
 
 // Headlines: each word rises out of its own mask, once
-function reveals(reduced) {
+function reveals(reduced, scope) {
   if (reduced) return;
-  document.querySelectorAll("[data-reveal]").forEach(el => {
+  scope.querySelectorAll("[data-reveal]").forEach(el => {
     const words = el.textContent.trim().split(/\s+/);
     el.textContent = "";
     const inner = words.map((w, i) => {

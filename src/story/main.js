@@ -32,7 +32,8 @@ document.addEventListener("click", e => {
   if (!target) return;
   e.preventDefault();
   const offset = target.classList.contains("ch") ? (target.offsetHeight - window.innerHeight) / 2 : 0; // sections carry their own scroll-margin-top
-  lenis.scrollTo(target, { offset, duration: 1.2 });
+  // A section drawn for the first time mid-scroll can move the target a little: land, then settle
+  lenis.scrollTo(target, { offset, duration: 1.2, onComplete: () => lenis.scrollTo(target, { offset, duration: 0.4 }) });
   if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
   target.focus({ preventScroll: true });
   history.pushState(null, "", `#${id}`);
@@ -46,6 +47,13 @@ document.addEventListener("click", e => {
   await nextTask();
   await initPage({ reduced, finePointer, nextTask });
   ScrollTrigger.refresh();
+  // When a skipped section is drawn its real height replaces the placeholder: re-measure
+  let refreshSoon = 0;
+  document.querySelectorAll("#produk, #pesan, #lokasi, .foot").forEach(el =>
+    el.addEventListener("contentvisibilityautostatechange", () => {
+      clearTimeout(refreshSoon);
+      refreshSoon = setTimeout(() => ScrollTrigger.refresh(), 120);
+    }));
 })();
 
 function initStory() {

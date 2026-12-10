@@ -272,6 +272,19 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 /* Sections: everything else hangs on the same wall */
+/* Below-the-fold sections are laid out only when they come near the screen.
+   The placeholder heights are close to the real ones so the page barely moves. */
+#produk, #pesan, #lokasi, .foot { content-visibility: auto; }
+#produk { contain-intrinsic-size: auto 960px; }
+#pesan { contain-intrinsic-size: auto 720px; }
+#lokasi { contain-intrinsic-size: auto 1300px; }
+.foot { contain-intrinsic-size: auto 140px; }
+@media (max-width: 720px) {
+  #produk { contain-intrinsic-size: auto 1120px; }
+  #pesan { contain-intrinsic-size: auto 1200px; }
+  #lokasi { contain-intrinsic-size: auto 1840px; }
+  .foot { contain-intrinsic-size: auto 280px; }
+}
 .sec { padding: 128px 0 0; }
 .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: 56px; }
 .h2, .sec-head h2 {
