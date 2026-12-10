@@ -73,8 +73,15 @@
   };
   const kirim = document.getElementById("kirim");
 
-  function isi(el, val, kosong) {
-    el.textContent = val || kosong;
+  // A changed line is "written" onto the note again
+  function isi(el, val, kosong, tulis) {
+    const teks = val || kosong;
+    if (tulis && el.textContent && el.textContent !== teks) {
+      el.classList.remove("ink");
+      void el.offsetWidth;
+      el.classList.add("ink");
+    }
+    el.textContent = teks;
     el.classList.toggle("empty", !val);
   }
   function render() {
@@ -86,9 +93,9 @@
       detail: String(d.get("detail") || "").trim(),
       nama: String(d.get("nama") || "").trim()
     };
-    isi(out.keperluan, v.keperluan, "");
-    isi(out.barang, v.barang, "");
-    isi(out.merek, v.merek, "belum tahu");
+    isi(out.keperluan, v.keperluan, "", true);
+    isi(out.barang, v.barang, "", true);
+    isi(out.merek, v.merek, "belum tahu", true);
     isi(out.detail, v.detail, "…");
     isi(out.nama, v.nama, "…");
 

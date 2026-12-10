@@ -2,6 +2,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
 import { createStage } from "./stage.js";
+import { initPage } from "./page.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -19,12 +20,12 @@ if (!reduced) {
 }
 
 if (story) initStory();
+initPage({ reduced, finePointer });
 
 function initStory() {
   const canvas = story.querySelector(".stage-canvas");
   const labelLayer = story.querySelector(".stage-labels");
   const chapters = [...story.querySelectorAll("[data-ch]")];
-  const railLinks = [...story.querySelectorAll(".rail a")];
   const hint = story.querySelector(".stage-hint");
 
   const stage = createStage({ canvas, labelLayer, reduced });
@@ -56,7 +57,7 @@ function initStory() {
     const idx = Math.round(p);
     if (idx !== active) {
       active = idx;
-      railLinks.forEach((a, i) => a.toggleAttribute("aria-current", i === idx));
+      document.dispatchEvent(new CustomEvent("story:chapter", { detail: idx }));
     }
     if (hint) hint.classList.toggle("is-hidden", p > 0.35);
   }
@@ -87,14 +88,6 @@ function initStory() {
     gsap.from(letters, { yPercent: 110, duration: 0.9, ease: "power3.out", stagger: 0.045, delay: 0.1 });
     gsap.to(stage.state, { intro: 0, duration: 1.9, ease: "power3.out", delay: 0.15 });
   }
-
-  // Rail links scroll smoothly to their chapter
-  railLinks.forEach((a, i) => a.addEventListener("click", e => {
-    if (!lenis) return;
-    e.preventDefault();
-    lenis.scrollTo(centres[i], { duration: 1.4 });
-    history.replaceState(null, "", a.getAttribute("href"));
-  }));
 
   // Drag (mouse) or sideways swipe (touch) spins the object
   let down = null;
