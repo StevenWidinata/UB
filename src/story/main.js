@@ -47,7 +47,13 @@ function initStory() {
   // Cheap WebGL check now; the heavy 3D setup waits until the browser is idle,
   // so the first screen can be read and tapped straight away
   const probe = document.createElement("canvas");
-  if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) return; // CSS fallback drawing stays
+  const gl = probe.getContext("webgl2") || probe.getContext("webgl");
+  if (!gl) return; // CSS fallback drawing stays
+  // Software rendering (no GPU) would make the 3D stutter: keep the drawing instead
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  const gpu = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  if (/swiftshader|llvmpipe|software|basic render/i.test(gpu)) return;
   document.documentElement.classList.add("has-webgl");
   if (hint) hint.textContent = finePointer ? "Tarik barangnya untuk memutar" : "Geser barangnya untuk memutar";
 

@@ -78,8 +78,7 @@
     const teks = val || kosong;
     if (tulis && el.textContent && el.textContent !== teks) {
       el.classList.remove("ink");
-      void el.offsetWidth;
-      el.classList.add("ink");
+      requestAnimationFrame(() => el.classList.add("ink"));
     }
     el.textContent = teks;
     el.classList.toggle("empty", !val);
