@@ -236,6 +236,19 @@ section[id] { scroll-margin-top: 80px; }
 }
 .sign-letters { display: inline-block; overflow: hidden; padding-bottom: .04em; white-space: nowrap; }
 .sign-letters .ltr { display: inline-block; }
+@media (prefers-reduced-motion: no-preference) {
+  .sign-letters .ltr { animation: ltr-rise .9s cubic-bezier(.215, .61, .355, 1) both; }
+  .sign-letters .ltr:nth-child(1) { animation-delay: .1s; }
+  .sign-letters .ltr:nth-child(2) { animation-delay: .145s; }
+  .sign-letters .ltr:nth-child(3) { animation-delay: .19s; }
+  .sign-letters .ltr:nth-child(4) { animation-delay: .235s; }
+  .sign-letters .ltr:nth-child(5) { animation-delay: .28s; }
+  .sign-letters .ltr:nth-child(6) { animation-delay: .325s; }
+  .sign-letters .ltr:nth-child(7) { animation-delay: .37s; }
+  .sign-letters .ltr:nth-child(8) { animation-delay: .415s; }
+  .sign-letters .ltr:nth-child(9) { animation-delay: .46s; }
+  @keyframes ltr-rise { from { transform: translateY(110%); } }
+}
 .ch .sign-line { margin-top: 24px; max-width: 34ch; font-size: 20px; line-height: 1.45; color: var(--chalk); }
 .sign-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 

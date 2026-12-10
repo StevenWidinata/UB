@@ -4,15 +4,17 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const CHAPTERS = ["Etalase", "Kipas angin", "Kompor gas", "Blender", "Mixer", "Sparepart", "Service"];
 
-export function initPage({ reduced, finePointer }) {
+export async function initPage({ reduced, finePointer, nextTask }) {
   document.documentElement.classList.add("has-page-js");
-  reveals(reduced);
-  shelf(reduced);
-  brands(reduced);
-  nota(reduced, finePointer);
-  rail(reduced);
-  shutter(reduced);
-  dock();
+  // One section effect per task: none of them is on the first screen
+  const steps = [
+    () => reveals(reduced), () => shelf(reduced), () => brands(reduced),
+    () => nota(reduced, finePointer), () => rail(reduced), () => shutter(reduced), () => dock()
+  ];
+  for (const step of steps) {
+    step();
+    await nextTask();
+  }
 }
 
 // Headlines: each word rises out of its own mask, once

@@ -1,6 +1,6 @@
 import {
   WebGLRenderer, Scene, PerspectiveCamera, PMREMGenerator, DirectionalLight, HemisphereLight,
-  ACESFilmicToneMapping, SRGBColorSpace, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture,
+  ACESFilmicToneMapping, SRGBColorSpace, WebGLRenderTarget, HalfFloatType, Mesh, PlaneGeometry, MeshBasicMaterial, CanvasTexture,
   Group, Vector3, MathUtils
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
@@ -36,6 +36,46 @@ function sample(keys, p) {
   return [a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
 }
 
+// Reflections (what makes chrome and steel look metallic) come from a room
+// scene blurred by PMREMGenerator. Almost all of their cost is shader compiling,
+// which normally blocks the page. Here every shader involved is compiled in the
+// background first (KHR_parallel_shader_compile via compileAsync), so the real
+// build afterwards only draws. Uses two private PMREMGenerator members
+// (_renderCube, _boxMesh): three is pinned to 0.187.0 in package.json.
+async function buildReflections(renderer) {
+  const room = new RoomEnvironment();
+  const pmrem = new PMREMGenerator(renderer);
+  // Shaders are keyed on the output: compile them for an off-screen half-float target, as PMREM uses
+  const offscreen = new WebGLRenderTarget(4, 4, { type: HalfFloatType });
+  const cam = new PerspectiveCamera(90, 1, 0.1, 100);
+  const compileOffscreen = obj => {
+    renderer.setRenderTarget(offscreen);
+    const done = renderer.compileAsync(obj, cam);
+    renderer.setRenderTarget(null);
+    return done;
+  };
+  try {
+    await compileOffscreen(room);
+    // Dry run: lets PMREM create its blur shaders without drawing with them
+    const used = new Set();
+    const draw = pmrem._renderCube;
+    pmrem._renderCube = (target, lod, material) => { used.add(material); };
+    pmrem.fromScene(room, 0.04).dispose();
+    pmrem._renderCube = draw;
+    const box = pmrem._boxMesh;
+    for (const material of used) {
+      box.material = material;
+      await compileOffscreen(box);
+    }
+  } catch (e) {
+    // If the internals ever change, fall back to the plain (blocking) build
+  }
+  const env = pmrem.fromScene(room, 0.04).texture;
+  pmrem.dispose();
+  offscreen.dispose();
+  return env;
+}
+
 function shadowTexture() {
   const c = document.createElement("canvas");
   c.width = c.height = 128;
@@ -68,10 +108,8 @@ export async function createStage({ canvas, labelLayer, reduced }) {
 
   const scene = new Scene();
   await breathe();
-  const pmrem = new PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  scene.environment = await buildReflections(renderer);
   scene.environmentIntensity = 0.85;
-  pmrem.dispose();
 
   const key = new DirectionalLight(0xfff1d6, 1.6);
   key.position.set(4, 6, 5);
@@ -166,7 +204,8 @@ export async function createStage({ canvas, labelLayer, reduced }) {
   function placeLabels(amount) {
     for (const l of labelEls) {
       if (amount < 0.02) { l.el.style.opacity = "0"; continue; }
-      l.obj.localToWorld(v3.copy(l.offset));
+      // Anchor in the part's parent space, so a spinning part's label stays put
+      l.obj.parent.localToWorld(v3.copy(l.obj.position).add(l.offset));
       v3.project(camera);
       const x = (v3.x * 0.5 + 0.5) * state.w;
       const y = (-v3.y * 0.5 + 0.5) * state.h;

@@ -1,7 +1,6 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { createStage } from "./stage.js";
 import { initPage } from "./page.js";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -10,9 +9,13 @@ const story = document.querySelector("[data-story]");
 const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+// Start-up runs in small separate tasks, so the page never freezes for long
+const nextTask = () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise(r => setTimeout(r, 0)));
+
 // Smooth scrolling for wheel and trackpad. Touch keeps native scrolling.
 let lenis = null;
-if (!reduced) {
+function startSmoothScroll() {
+  if (reduced) return;
   lenis = new Lenis({ lerp: 0.1, autoRaf: false });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
@@ -35,8 +38,15 @@ document.addEventListener("click", e => {
   history.pushState(null, "", `#${id}`);
 });
 
-if (story) initStory();
-initPage({ reduced, finePointer });
+(async function boot() {
+  await nextTask();
+  startSmoothScroll();
+  await nextTask();
+  if (story) initStory();
+  await nextTask();
+  await initPage({ reduced, finePointer, nextTask });
+  ScrollTrigger.refresh();
+})();
 
 function initStory() {
   const canvas = story.querySelector(".stage-canvas");
@@ -70,17 +80,21 @@ function initStory() {
           .to(copy, { opacity: 0, y: -56, duration: 0.32, ease: "power1.in" });
       }
     });
-
-    // Opening: the wordmark letters rise
-    const letters = story.querySelectorAll(".sign-name .ltr");
-    gsap.from(letters, { yPercent: 110, duration: 0.9, ease: "power3.out", stagger: 0.045, delay: 0.1 });
   }
 
+  // three.js lives in its own file: fetched right away, read in a separate task
+  const stageModule = import("./stage.js");
   const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1));
   idle(() => { startStage(); }, { timeout: 700 });
 
   async function startStage() {
-  const stage = await createStage({ canvas, labelLayer, reduced });
+  let stage = null;
+  try {
+    const { createStage } = await stageModule;
+    stage = await createStage({ canvas, labelLayer, reduced });
+  } catch (e) {
+    stage = null; // network or GPU trouble: the drawing stays
+  }
   if (!stage) { document.documentElement.classList.remove("has-webgl"); return; }
   await stage.ready;
   // The fan assembles itself once it is ready to draw

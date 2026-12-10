@@ -3,8 +3,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "esbuild src/story/main.js --bundle --minify --format=esm --target=es2020 --outfile=js/story.js --legal-comments=external",
-    "dev": "esbuild src/story/main.js --bundle --format=esm --target=es2020 --outfile=js/story.js --sourcemap --watch"
+    "build": "node -e \"require('fs').rmSync('js',{recursive:true,force:true})\" && esbuild src/story/main.js --bundle --splitting --minify --format=esm --target=es2020 --outdir=js --entry-names=story --chunk-names=chunks/[name]-[hash] --legal-comments=external",
+    "dev": "esbuild src/story/main.js --bundle --splitting --format=esm --target=es2020 --outdir=js --entry-names=story --chunk-names=chunks/[name]-[hash] --sourcemap --watch"
   },
   "devDependencies": {
     "esbuild": "0.28.2",
