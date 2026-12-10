@@ -112,6 +112,7 @@ a { color: inherit; }
 h1, h2, h3 { margin: 0; text-wrap: balance; }
 p { margin: 0; text-wrap: pretty; }
 :focus-visible { outline: 3px solid var(--paint); outline-offset: 3px; border-radius: 4px; }
+[tabindex="-1"]:focus { outline: none; }
 section[id] { scroll-margin-top: 80px; }
 
 .wrap { width: min(1200px, 100% - 48px); margin-inline: auto; }
@@ -322,6 +323,11 @@ section[id] { scroll-margin-top: 80px; }
 }
 .box[aria-pressed="true"] .box-tag { opacity: 1; }
 .box:focus-visible { outline: none; }
+/* The tilted shelf plane must not swallow clicks meant for the boxes */
+@media (min-width: 721px) {
+  .shelf-row { pointer-events: none; }
+  .box { pointer-events: auto; }
+}
 .box:focus-visible .box-face { outline: 3px solid var(--paint); outline-offset: 3px; }
 
 .pick {
@@ -343,7 +349,7 @@ section[id] { scroll-margin-top: 80px; }
   font-size: clamp(48px, 7.4vw, 112px); font-weight: 800; font-variation-settings: "wdth" 76;
   line-height: 1; letter-spacing: -.01em; color: var(--chalk); white-space: nowrap;
 }
-.brand-list li:nth-child(even) { color: rgba(236, 230, 210, .38); }
+.brand-list li:nth-child(even) { color: rgba(236, 230, 210, .5); }
 
 /* Order form on the wall, the paper note pinned beside it */
 .order { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 420px); gap: 64px; align-items: start; }
@@ -601,6 +607,7 @@ input[type="text"]:focus-visible, select:focus-visible, textarea:focus-visible {
   .bolt { display: none; }
   .sf-window { aspect-ratio: 3 / 4; min-height: 0; border-width: 0 8px 8px; }
   .has-page-js body { padding-bottom: 88px; }
+  .has-page-js .ch:not(.ch-intro) { padding-bottom: calc(10svh + 72px); }
   .has-page-js .dock {
     position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 30;
     display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; padding: 8px;

@@ -13,11 +13,27 @@ const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matc
 // Smooth scrolling for wheel and trackpad. Touch keeps native scrolling.
 let lenis = null;
 if (!reduced) {
-  lenis = new Lenis({ lerp: 0.1, anchors: { offset: -64 }, autoRaf: false });
+  lenis = new Lenis({ lerp: 0.1, autoRaf: false });
   lenis.on("scroll", ScrollTrigger.update);
   gsap.ticker.add(t => lenis.raf(t * 1000));
   gsap.ticker.lagSmoothing(0);
 }
+
+// In-page links: smooth scroll, then move keyboard focus to the target.
+// Story chapters are centred on screen so their text is fully visible.
+document.addEventListener("click", e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || !lenis || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  const id = a.getAttribute("href").slice(1);
+  const target = id ? document.getElementById(id) : null;
+  if (!target) return;
+  e.preventDefault();
+  const offset = target.classList.contains("ch") ? (target.offsetHeight - window.innerHeight) / 2 : 0; // sections carry their own scroll-margin-top
+  lenis.scrollTo(target, { offset, duration: 1.2 });
+  if (!target.hasAttribute("tabindex")) target.setAttribute("tabindex", "-1");
+  target.focus({ preventScroll: true });
+  history.pushState(null, "", `#${id}`);
+});
 
 if (story) initStory();
 initPage({ reduced, finePointer });
@@ -28,10 +44,48 @@ function initStory() {
   const chapters = [...story.querySelectorAll("[data-ch]")];
   const hint = story.querySelector(".stage-hint");
 
-  const stage = createStage({ canvas, labelLayer, reduced });
-  if (!stage) return; // no WebGL: the CSS fallback drawing stays
+  // Cheap WebGL check now; the heavy 3D setup waits until the browser is idle,
+  // so the first screen can be read and tapped straight away
+  const probe = document.createElement("canvas");
+  if (!(probe.getContext("webgl2") || probe.getContext("webgl"))) return; // CSS fallback drawing stays
   document.documentElement.classList.add("has-webgl");
   if (hint) hint.textContent = finePointer ? "Tarik barangnya untuk memutar" : "Geser barangnya untuk memutar";
+
+  // Chapter copy fades through as it passes the stage
+  if (!reduced) {
+    chapters.forEach((ch, i) => {
+      const copy = ch.querySelector(".ch-copy");
+      const tl = gsap.timeline({ scrollTrigger: { trigger: ch, start: "top bottom", end: "bottom top", scrub: true } });
+      if (i === 0) {
+        tl.to(copy, { opacity: 1, duration: 0.5 }).to(copy, { opacity: 0, y: -56, duration: 0.5, ease: "power1.in" });
+      } else {
+        tl.fromTo(copy, { opacity: 0, y: 56 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" })
+          .to(copy, { opacity: 1, duration: 0.36 })
+          .to(copy, { opacity: 0, y: -56, duration: 0.32, ease: "power1.in" });
+      }
+    });
+
+    // Opening: the wordmark letters rise
+    const letters = story.querySelectorAll(".sign-name .ltr");
+    gsap.from(letters, { yPercent: 110, duration: 0.9, ease: "power3.out", stagger: 0.045, delay: 0.1 });
+  }
+
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 1));
+  idle(() => { startStage(); }, { timeout: 700 });
+
+  async function startStage() {
+  const stage = await createStage({ canvas, labelLayer, reduced });
+  if (!stage) { document.documentElement.classList.remove("has-webgl"); return; }
+  await stage.ready;
+  // The fan assembles itself once it is ready to draw
+  if (!reduced) gsap.to(stage.state, { intro: 0, duration: 1.9, ease: "power3.out" });
+
+  // Tabbing into a chapter centres it, so its faded-in copy is fully shown
+  story.addEventListener("focusin", e => {
+    const ch = e.target.closest("[data-ch]");
+    if (!ch || !lenis) return;
+    lenis.scrollTo(centres[chapters.indexOf(ch)], { duration: 0.6 });
+  });
 
   // Story position: 0 when the intro is centred, k when chapter k is centred
   let centres = [];
@@ -68,26 +122,6 @@ function initStory() {
     onRefresh: () => { measure(); stage.resize(); update(); }
   });
   window.addEventListener("resize", () => stage.resize());
-
-  // Chapter copy fades through as it passes the stage
-  if (!reduced) {
-    chapters.forEach((ch, i) => {
-      const copy = ch.querySelector(".ch-copy");
-      const tl = gsap.timeline({ scrollTrigger: { trigger: ch, start: "top bottom", end: "bottom top", scrub: true } });
-      if (i === 0) {
-        tl.to(copy, { opacity: 1, duration: 0.5 }).to(copy, { opacity: 0, y: -56, duration: 0.5, ease: "power1.in" });
-      } else {
-        tl.fromTo(copy, { opacity: 0, y: 56 }, { opacity: 1, y: 0, duration: 0.32, ease: "power2.out" })
-          .to(copy, { opacity: 1, duration: 0.36 })
-          .to(copy, { opacity: 0, y: -56, duration: 0.32, ease: "power1.in" });
-      }
-    });
-
-    // Opening: the wordmark letters rise and the fan assembles itself once
-    const letters = story.querySelectorAll(".sign-name .ltr");
-    gsap.from(letters, { yPercent: 110, duration: 0.9, ease: "power3.out", stagger: 0.045, delay: 0.1 });
-    gsap.to(stage.state, { intro: 0, duration: 1.9, ease: "power3.out", delay: 0.15 });
-  }
 
   // Drag (mouse) or sideways swipe (touch) spins the object
   let down = null;
@@ -134,4 +168,5 @@ function initStory() {
   stage.resize();
   update();
   document.fonts?.ready.then(() => ScrollTrigger.refresh());
+  }
 }

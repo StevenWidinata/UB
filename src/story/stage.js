@@ -49,7 +49,10 @@ function shadowTexture() {
   return new CanvasTexture(c);
 }
 
-export function createStage({ canvas, labelLayer, reduced }) {
+// Give the browser a moment to handle input between build steps
+const breathe = () => (globalThis.scheduler?.yield ? globalThis.scheduler.yield() : new Promise(r => setTimeout(r, 0)));
+
+export async function createStage({ canvas, labelLayer, reduced }) {
   let renderer;
   try {
     renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" });
@@ -64,6 +67,7 @@ export function createStage({ canvas, labelLayer, reduced }) {
   renderer.setClearColor(0x000000, 0);
 
   const scene = new Scene();
+  await breathe();
   const pmrem = new PMREMGenerator(renderer);
   scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
   scene.environmentIntensity = 0.85;
@@ -80,7 +84,11 @@ export function createStage({ canvas, labelLayer, reduced }) {
   camera.lookAt(0, 0.05, 0);
 
   const M = makeMaterials();
-  const models = [buildFan(M), buildStove(M), buildBlender(M), buildMixer(M)];
+  const models = [];
+  for (const build of [buildFan, buildStove, buildBlender, buildMixer]) {
+    await breathe();
+    models.push(build(M));
+  }
   const anchor = new Group();   // placed on the right (desktop) or top (phone)
   const turn = new Group();     // drag / pointer rotation
   anchor.add(turn);
@@ -116,11 +124,28 @@ export function createStage({ canvas, labelLayer, reduced }) {
     w: 1, h: 1, t: 0, boost: 0
   };
 
+  // Quality: cheap devices start at a lower resolution, and any device that
+  // keeps dropping frames steps down again (at most twice)
+  const lowEnd = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4;
+  let dprCap = lowEnd ? 1.25 : 2;
+  let slowSum = 0, slowN = 0, steps = 0;
+  function watchFrames(dt) {
+    if (steps >= 2 || state.t < 1.5) return;
+    slowSum += dt; slowN++;
+    if (slowN < 90) return;
+    if (slowSum / slowN > 1 / 40) {
+      steps++;
+      dprCap = Math.max(1, dprCap * 0.7);
+      resize();
+    }
+    slowSum = 0; slowN = 0;
+  }
+
   function resize() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     if (!w || !h) return;
     state.w = w; state.h = h;
-    const dpr = Math.min(window.devicePixelRatio || 1, w < 720 ? 1.75 : 2);
+    const dpr = Math.min(window.devicePixelRatio || 1, w < 720 ? Math.min(1.75, dprCap) : dprCap);
     renderer.setPixelRatio(dpr);
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
@@ -155,6 +180,7 @@ export function createStage({ canvas, labelLayer, reduced }) {
 
   function frame(dt) {
     state.t += dt;
+    watchFrames(dt);
     // Ease the story position towards the scroll target
     const k = reduced ? 1 : 1 - Math.exp(-dt * 7);
     state.p += (state.target - state.p) * k;
@@ -202,8 +228,11 @@ export function createStage({ canvas, labelLayer, reduced }) {
     renderer.render(scene, camera);
   }
 
+  // Compile shaders in parallel where the browser supports it, before the first frame
+  const ready = (renderer.compileAsync ? renderer.compileAsync(scene, camera) : Promise.resolve()).catch(() => {});
+
   return {
-    state, resize, frame,
+    state, resize, frame, ready,
     setTarget(p) { state.target = p; },
     kick(v) { state.boost = Math.min(2, state.boost + v); },
     dispose() { renderer.dispose(); }
