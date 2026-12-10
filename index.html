@@ -262,7 +262,9 @@ section[id] { scroll-margin-top: 80px; }
 .status::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #a3aca7; flex: none; }
 .status[data-open="true"] { color: #2d6a4c; }
 .status[data-open="true"]::before { background: #2f8a5c; }
-.status[hidden] { display: none; }
+/* The live status fills in after load: keep its line reserved so nothing moves */
+.status { min-height: 1.55em; }
+.status[hidden] { display: flex; visibility: hidden; }
 .story .status { color: rgba(236, 230, 210, .7); }
 .story .status[data-open="true"] { color: #9edbb8; }
 .story .status[data-open="true"]::before { background: #5cc98f; }
